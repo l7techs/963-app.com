@@ -111,7 +111,13 @@
       panels.forEach(function (p, k) { p.classList.toggle('on', k === i); p.hidden = false; p.setAttribute('aria-hidden', String(k !== i)); });
       ti = i;
       if (focus) tabs[i].focus();
-      if (window.innerWidth <= 1020) tabs[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+      if (window.innerWidth <= 1020) {
+        // Centre the active tab inside the tab row only. scrollIntoView would also scroll the whole page.
+        var list = tabs[i].parentNode;
+        var tr = tabs[i].getBoundingClientRect(), lr = list.getBoundingClientRect();
+        var left = list.scrollLeft + (tr.left - lr.left) - (lr.width - tr.width) / 2;
+        list.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' });
+      }
     }
     function stop() { paused = true; clearInterval(tabTimer); explorer.classList.add('paused'); }
     tabs.forEach(function (t, k) {

@@ -26,10 +26,9 @@ PRIVACY_UPDATED_EN = 'November 24, 2026'
 PRIVACY_UPDATED_AR = '24 تشرين الثاني 2026'
 PLAY = 'https://play.google.com/store/apps/details?id=com.l7techs.app963'
 APP_STORE = 'https://apps.apple.com/app/id6833439652'
-# Until the app is published the store badges also say "Coming soon". They always link to the store pages, which
-# start working once each store has published the app. Ads and printed material use /get (get/index.html), which
+# While LAUNCHED is False the store badges also say "Coming soon". The app is live on both stores. Ads and printed material use /get (get/index.html), which
 # sends each phone to its own store.
-LAUNCHED = False
+LAUNCHED = True
 
 # ───────────────────────── Icons (24×24, stroke) ─────────────────────────
 _P = {
@@ -706,10 +705,10 @@ H = {
              ('Why isn’t my listing visible right away?', 'Our team reviews every listing and request before it goes live, to check the details and photos and that it is allowed. You’ll get a notification once it’s approved or if it needs changes.'),
              ('I can’t find what I need. What now?', 'Post a request from the Requests tab: say what you need, where and when. Sellers and providers see it and can send you a quote or contact you.'),
              ('What does the “Verified” badge mean?', 'Our team has checked the identity of the account owner or their business. It is not a guarantee of what they offer. Ratings are written by users who dealt with them.'),
-             ('When can I download it?', '963 is launching soon on the App Store and Google Play. This page will link to both as soon as it’s live.'),
+             ('Where can I download it?', '963 is free on the App Store and Google Play. Use the buttons at the top or bottom of this page.'),
              ('How do I delete my account?', 'In the app: Profile → Delete account (at the bottom). You can also ask from our <a href="delete-account.html">account deletion page</a>.')],
         cta_h='Your next deal is one app away.',
-        cta_p='963 is coming to iPhone and Android. Free to download, free to post.',
+        cta_p='963 is on iPhone and Android. Free to download, free to post.',
     ),
     'ar': dict(
         title='⁦963⁩ — سيارات وعقارات وأغراض ومعدات وخدمات في سوريا',
@@ -820,10 +819,10 @@ H = {
              ('لماذا لا يظهر إعلاني فوراً؟', 'يراجع فريقنا كل إعلان وكل طلب قبل نشره للتأكد من صحة المعلومات والصور وأنه مسموح. ستصلك رسالة فور الموافقة أو إذا احتاج لتعديل.'),
              ('لم أجد ما أبحث عنه، ماذا أفعل؟', 'انشر طلباً من تبويب «الطلبات»: اكتب ما تحتاجه والمكان والموعد. يرى البائعون ومقدّمو الخدمات طلبك ويمكنهم إرسال عرض سعر أو التواصل معك.'),
              ('ما معنى شارة «موثّق»؟', 'تعني أن فريقنا تحقق من هوية صاحب الحساب أو نشاطه التجاري. لا تعني أننا نضمن ما يعرضه، والتقييمات يكتبها المستخدمون الذين تعاملوا معه.'),
-             ('متى يمكنني تحميل التطبيق؟', 'يصل ⁦963⁩ قريباً إلى App Store وGoogle Play. ستضع هذه الصفحة رابط المتجرين فور توفّره.'),
+             ('أين أحمّل التطبيق؟', '⁦963⁩ مجاني على App Store وGoogle Play. استخدم الأزرار في أعلى هذه الصفحة أو أسفلها.'),
              ('كيف أحذف حسابي؟', 'من التطبيق: حسابي ← حذف الحساب (في أسفل الصفحة). ويمكنك أيضاً الطلب من <a href="delete-account.html">صفحة حذف الحساب</a>.')],
         cta_h='صفقتك القادمة على بُعد تطبيق.',
-        cta_p='⁦963⁩ قادم قريباً إلى آيفون وأندرويد. التحميل مجاني والنشر مجاني.',
+        cta_p='⁦963⁩ متوفر على آيفون وأندرويد. التحميل مجاني والنشر مجاني.',
     ),
 }
 

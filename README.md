@@ -10,6 +10,7 @@ Website for **963**, the Syrian marketplace app for cars, real estate, goods, eq
 | Contact | `/contact.html` | `/ar/contact.html` |
 | Delete account (Play Console URL) | `/delete-account.html` | `/ar/delete-account.html` |
 | Shared listing | `/listing/<id>` (served by `404.html`) and `/listing/?id=<id>` | |
+| Store page (verified stores) | `/s/<slug>` (served by `404.html`, drawn by `assets/store.js` / `store.css`) | same page, Arabic first with an English switch |
 | Get the app (ads, QR codes) | `/get` | |
 
 `/get` sends Android phones to Google Play and iPhones / iPads to the App Store, and shows both buttons and a QR code
@@ -24,11 +25,27 @@ The pages are generated. Edit `tools/build.py` (text, layout) or `assets/site.cs
 python tools/build.py
 ```
 
-Hand-written files: `404.html` and `listing/index.html` (keep them the same), `assets/open-app.js`, `.well-known/*`, `CNAME`, `robots.txt`.
+Hand-written files: `404.html` and `listing/index.html` (keep them the same), `assets/open-app.js`, `assets/store.js`, `assets/store.css`, `tools/serve.py`, `.well-known/*`, `CNAME`, `robots.txt`.
 `python tools/make_3d.py` makes the web versions of the 3D renders in `assets/3d/` (and puts the app icon on the hero phone; the 3D app-icon render is not used).
 `python tools/make_images.py` makes the logo, icons and link preview image from `assets/app-icon.png` (`assets/og-image.png`, 1200×630).
 
-Preview locally: `python -m http.server 8963`, then open <http://localhost:8963>.
+Preview locally: `python tools/serve.py` (like `python -m http.server 8963`, but a missing path gets `404.html` as on
+GitHub Pages, so `/listing/<id>` and `/s/<slug>` work), then open <http://localhost:8963>.
+
+## Store pages
+
+`https://963-app.com/s/<slug>` is the web version of a verified account's store page in the app
+(`docs/STORE_PAGES.md` in the app repo), for people without the app. `404.html` sees the `/s/` path and loads
+`assets/store.js` and `assets/store.css`, which read the public `store_pages` view, `store_categories`, the owner's live
+`listings` and the owner's rating from Supabase with the public key (the same values as `assets/forms.js`). A store that
+isn't live (`store_live` false, or no such slug) shows "This store isn't available" with the store buttons. Visits are
+counted with `track_store_event` (`view`, plus `qr_scan` for `?src=qr`; `call`, `whatsapp` and `share` on those buttons).
+On Android the page tries the app once with an `intent://` link and comes back to the web page (`?web=1`) if it isn't
+installed, never to Google Play; an "Open in the app" button stays in the footer. `?lang=en` opens it in English.
+
+Testing against the app's local backend: open `http://localhost:8963/s/<slug>?api=local` (honoured only on
+`localhost` / `127.0.0.1`) after setting `localStorage.store_api_url` (default `http://127.0.0.1:55421`) and
+`localStorage.store_api_key` (the local anon key) in that tab. Don't put the local key in a file.
 
 ## At launch
 

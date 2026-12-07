@@ -37,8 +37,17 @@
   .is-listing .when-listing { display: block; }
   .is-listing .when-404 { display: none; }
   [hidden] { display: none !important; }
+  .is-store body { background: #f6f3e9; } .is-store .solo { display: none; } /* /s/<slug>: assets/store.js draws it */
 </style>
-<script>if (/^\/listing(\/|$)/.test(location.pathname)) document.documentElement.classList.add("is-listing");</script>
+<script>
+if (/^\/listing(\/|$)/.test(location.pathname)) document.documentElement.classList.add("is-listing");
+else if (/^\/s\/[a-z0-9-]+\/?$/i.test(location.pathname)) {
+  // A store page, https://963-app.com/s/<slug>: assets/store.js and store.css draw it.
+  document.documentElement.classList.add("is-store");
+  var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/store.css"; document.head.appendChild(l);
+  var s = document.createElement("script"); s.src = "/assets/store.js"; s.defer = true; document.head.appendChild(s);
+}
+</script>
 </head>
 <body>
 <main class="solo">

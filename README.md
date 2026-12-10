@@ -60,7 +60,9 @@ call / WhatsApp (only while `approved`, as in the app). The section detail label
 `track_listing_event`. On Android a link opened from another app tries the app once and comes back to the web page
 (`?web=1`); links followed from this site stay on the web. A listing that isn't live shows "This listing is no longer
 available" with the store buttons. `/listing/` with no id still shows the get-the-app screen (`assets/open-app.js`).
-`?lang=en` opens it in English; `?api=local` works as for store pages.
+`?lang=en` opens it in English; `?api=local` works as for store pages. GitHub Pages lets browsers cache files for
+10 minutes, so after changing `listing.js`, `listing.css` or `store.css`, raise the `?v=` number on their links in
+`404.html` and `listing/index.html`.
 
 ## At launch
 

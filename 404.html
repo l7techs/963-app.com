@@ -46,8 +46,8 @@ if (/^\/listing(\/|$)/.test(location.pathname)) {
   var lid = (location.pathname.match(/^\/listing\/([0-9a-f-]{36})\/?$/i) || [])[1] || new URLSearchParams(location.search).get("id");
   if (lid && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(lid)) {
     document.documentElement.classList.add("is-store", "is-web-listing");
-    ["/assets/store.css", "/assets/listing.css"].forEach(function (h) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l); });
-    var s = document.createElement("script"); s.src = "/assets/listing.js"; s.defer = true; document.head.appendChild(s);
+    ["/assets/store.css?v=2", "/assets/listing.css?v=2"].forEach(function (h) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l); });
+    var s = document.createElement("script"); s.src = "/assets/listing.js?v=2"; s.defer = true; document.head.appendChild(s);
   }
 }
 else if (/^\/s\/[a-z0-9-]+\/?$/i.test(location.pathname)) {

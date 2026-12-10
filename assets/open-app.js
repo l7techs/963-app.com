@@ -15,6 +15,8 @@
 
   document.documentElement.classList.toggle('is-listing', isListing);
   if (!isListing) return; // a real 404: the page shows "not found"
+  // A listing with an id is shown on the web by assets/listing.js, which offers the app itself (see 404.html).
+  if (document.documentElement.classList.contains('is-web-listing')) return;
 
   var path = id ? '/listing/' + id : '/listing/';
   var play = 'https://play.google.com/store/apps/details?id=' + PKG +

@@ -9,8 +9,8 @@ Website for **963**, the Syrian marketplace app for cars, real estate, goods, eq
 | Terms | `/terms.html` | `/ar/terms.html` |
 | Contact | `/contact.html` | `/ar/contact.html` |
 | Delete account (Play Console URL) | `/delete-account.html` | `/ar/delete-account.html` |
-| Shared listing | `/listing/<id>` (served by `404.html`) and `/listing/?id=<id>` | |
-| Store page (verified stores) | `/s/<slug>` (served by `404.html`, drawn by `assets/store.js` / `store.css`) | same page, Arabic first with an English switch |
+| Listing page (shared links, store pages) | `/listing/<id>` (served by `404.html`, drawn by `assets/listing.js` / `listing.css`) and `/listing/?id=<id>` | same page, Arabic first with an English switch |
+| Store page | `/s/<slug>` (served by `404.html`, drawn by `assets/store.js` / `store.css`) | same page, Arabic first with an English switch |
 | Get the app (ads, QR codes) | `/get` | |
 
 `/get` sends Android phones to Google Play and iPhones / iPads to the App Store, and shows both buttons and a QR code
@@ -25,7 +25,7 @@ The pages are generated. Edit `tools/build.py` (text, layout) or `assets/site.cs
 python tools/build.py
 ```
 
-Hand-written files: `404.html` and `listing/index.html` (keep them the same), `assets/open-app.js`, `assets/store.js`, `assets/store.css`, `tools/serve.py`, `.well-known/*`, `CNAME`, `robots.txt`.
+Hand-written files: `404.html` and `listing/index.html` (keep them the same), `assets/open-app.js`, `assets/store.js`, `assets/store.css`, `assets/listing.js`, `assets/listing.css`, `tools/serve.py`, `.well-known/*`, `CNAME`, `robots.txt`.
 `python tools/make_3d.py` makes the web versions of the 3D renders in `assets/3d/` (and puts the app icon on the hero phone; the 3D app-icon render is not used).
 `python tools/make_images.py` makes the logo, icons and link preview image from `assets/app-icon.png` (`assets/og-image.png`, 1200×630).
 
@@ -46,6 +46,21 @@ installed, never to Google Play; an "Open in the app" button stays in the footer
 Testing against the app's local backend: open `http://localhost:8963/s/<slug>?api=local` (honoured only on
 `localhost` / `127.0.0.1`) after setting `localStorage.store_api_url` (default `http://127.0.0.1:55421`) and
 `localStorage.store_api_key` (the local anon key) in that tab. Don't put the local key in a file.
+
+## Listing pages
+
+`https://963-app.com/listing/<id>` is the web version of the app's listing details screen, for people without the app.
+Store pages link every listing here, and shared listing links land here when the app isn't installed. `404.html` /
+`listing/index.html` see a listing id and load `assets/listing.js` with `store.css` and `listing.css`. They read the live
+listing (`is_live`), the owner's public profile, their store (`store_pages`, for "From <store>" and its link), the
+category, car make / model names and up to 6 more live listings of the owner, with the public key. The page shows the
+photos (swipe, arrows, full screen), price, title, place, description, section details, listing info, map, seller and
+call / WhatsApp (only while `approved`, as in the app). The section detail labels are copied from the app's
+`lib/features/sections/specs/*_fields.dart`: keep them in step. Views, calls, WhatsApp taps and shares are counted with
+`track_listing_event`. On Android a link opened from another app tries the app once and comes back to the web page
+(`?web=1`); links followed from this site stay on the web. A listing that isn't live shows "This listing is no longer
+available" with the store buttons. `/listing/` with no id still shows the get-the-app screen (`assets/open-app.js`).
+`?lang=en` opens it in English; `?api=local` works as for store pages.
 
 ## At launch
 

@@ -471,6 +471,7 @@
   function gallery(x) {
     var pics = images(x);
     var title = pick(x.title_ar, x.title_en);
+    state.page = 0; // a re-render (language switch) starts at the first photo
     var strip = h('div', { class: 'ls-strip', tabindex: '0', 'aria-label': title });
     if (!pics.length) strip.appendChild(h('div', { class: 'ls-slide ls-empty' }, icon('box')));
     pics.forEach(function (u, i) {
@@ -487,6 +488,15 @@
       var dir = getComputedStyle(strip).direction === 'rtl' ? -1 : 1;
       strip.scrollBy({ left: d * w * dir, behavior: 'smooth' });
     }
+    // Thumbnails under the photo (shown in the sheet, like the app's _Thumbnails): tap to jump, the current one is outlined.
+    el.thumbs = pics.length > 1 ? h('div', { class: 'ls-thumbs' }, pics.map(function (u, i) {
+      return h('button', { type: 'button', class: 'ls-thumb' + (i ? '' : ' on'), 'aria-label': fmt(fmt(t.photo, 'i', i + 1), 'n', pics.length),
+        'aria-current': i ? null : 'true', onclick: function () { goTo(i); } }, img(u, ''));
+    })) : null;
+    function goTo(i) {
+      var dir = getComputedStyle(strip).direction === 'rtl' ? -1 : 1;
+      strip.scrollTo({ left: i * strip.clientWidth * dir, behavior: 'smooth' });
+    }
     var arrows = pics.length > 1 ? [
       h('button', { type: 'button', class: 'ls-arrow prev', 'aria-label': t.prev, onclick: function () { go(-1); } }, icon('chev')),
       h('button', { type: 'button', class: 'ls-arrow next', 'aria-label': t.next, onclick: function () { go(1); } }, icon('chev', 'flip'))
@@ -497,6 +507,17 @@
       state.page = i;
       if (counter) counter.textContent = (i + 1) + '/' + pics.length;
       if (dots) Array.prototype.forEach.call(dots.children, function (d, k) { d.className = k === i ? 'on' : ''; });
+      if (el.thumbs) {
+        Array.prototype.forEach.call(el.thumbs.children, function (b, k) {
+          b.classList.toggle('on', k === i);
+          if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+        });
+        // Keep the current thumbnail in view inside its row (never scrolls the page).
+        var b = el.thumbs.children[i], row = el.thumbs;
+        if (b && row.scrollWidth > row.clientWidth) {
+          row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+        }
+      }
     }, { passive: true });
     strip.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go((e.key === 'ArrowRight') === (t.dir === 'ltr') ? 1 : -1); }
@@ -645,7 +666,9 @@
     }
 
     var when = timeAgo(x.approved_at || x.created_at);
+    var galleryNode = gallery(x); // also makes el.thumbs
     var head = h('section', { class: 'ls-head' },
+      el.thumbs,
       isClosed(x) ? h('div', { class: 'ls-closed' }, icon('clock'), x.status === 'rented' ? t.rentedNotice : t.soldNotice) : null,
       pills,
       h('div', { class: 'ls-price' + (isClosed(x) ? ' closed' : ''), text: price(x) }),
@@ -690,7 +713,7 @@
       root.classList.add('has-contact');
     }
 
-    add(root, [el.bar, gallery(x), main, contact]);
+    add(root, [el.bar, galleryNode, main, contact]);
     root.classList.toggle('no-photos', !pics.length);
     onScroll();
   }

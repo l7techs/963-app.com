@@ -40,15 +40,32 @@ html[dir="ltr"] .ls .ls-arrow.next .ic { transform: scaleX(-1); }
   padding: 8px 22px; border-radius: 12px; background: rgba(186, 26, 26, .92); color: #fff; font-weight: 800; font-size: 22px;
   letter-spacing: .02em; pointer-events: none; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .6);
 }
+/* --ls-overlap: how far the sheet slides over the bottom of the photo; the counter and dots sit above it. */
+.ls-gallery { --ls-overlap: 22px; }
+@media (min-width: 980px) { .ls-gallery { --ls-overlap: 0px; } }
 .ls-counter {
-  position: absolute; z-index: 3; bottom: 14px; inset-inline-end: 14px; padding: 3px 10px; border-radius: 12px;
+  position: absolute; z-index: 3; bottom: calc(var(--ls-overlap) + 12px); inset-inline-end: 14px; padding: 3px 10px; border-radius: 12px;
   background: rgba(0, 0, 0, .55); color: #fff; font-size: 13px; font-weight: 700; direction: ltr;
 }
 .ls-dots {
-  position: absolute; z-index: 3; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; direction: ltr;
+  position: absolute; z-index: 3; bottom: calc(var(--ls-overlap) + 14px); left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 10px; background: rgba(0, 0, 0, .35);
 }
-.ls-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .5); transition: width .2s, background-color .2s; }
+.ls-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .55); transition: width .2s, background-color .2s; }
 .ls-dots i.on { width: 16px; background: #fff; }
+
+/* Thumbnails at the top of the sheet (more than one photo). */
+.ls-thumbs {
+  display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px 14px; padding: 2px 20px 4px; scrollbar-width: none;
+}
+.ls-thumbs::-webkit-scrollbar { display: none; }
+.ls-thumb {
+  flex: none; width: 64px; height: 64px; padding: 0; border-radius: 12px; overflow: hidden; cursor: pointer;
+  border: 2px solid transparent; background: var(--st-chip); opacity: .6; transition: opacity .2s, border-color .2s;
+}
+.ls-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 10px; }
+.ls-thumb.on { opacity: 1; border-color: var(--st-primary); }
+.ls-thumb:focus-visible { outline: 2px solid var(--st-gold-ink); outline-offset: 2px; }
 .ls-arrow {
   position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%;
   display: none; place-items: center; border: 0; cursor: pointer; background: rgba(255, 255, 255, .85); color: var(--st-text);

@@ -524,7 +524,7 @@
     var os = openState(state.hours);
     var about = pick(a.description_ar, a.description_en);
     var rating = state.rating;
-    var verified = !rating || rating.is_verified !== false; // store_live already requires a verified owner
+    var verified = !!rating && rating.is_verified === true; // a store no longer needs a verified owner
 
     // Cover (fixed behind the page, drifts slower than the page).
     el.cover = h('div', { class: 'st-cover', 'aria-hidden': 'true' }, img(a.cover_url, ''), h('div', { class: 'st-cover-shade' }));

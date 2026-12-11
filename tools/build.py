@@ -20,10 +20,10 @@ SITE = 'https://963-app.com'
 EMAIL = 'level7techs@gmail.com'
 PROVIDER_EN = 'Mohamad Anas Yagop (L7 Techs)'
 PROVIDER_AR = '<span dir="ltr">Mohamad Anas Yagop (L7 Techs)</span>'
-UPDATED_EN = 'November 17, 2026'
-UPDATED_AR = '17 تشرين الثاني 2026'
-PRIVACY_UPDATED_EN = 'November 24, 2026'
-PRIVACY_UPDATED_AR = '24 تشرين الثاني 2026'
+UPDATED_EN = 'December 11, 2026'
+UPDATED_AR = '11 كانون الأول 2026'
+PRIVACY_UPDATED_EN = 'December 11, 2026'
+PRIVACY_UPDATED_AR = '11 كانون الأول 2026'
 PLAY = 'https://play.google.com/store/apps/details?id=com.l7techs.app963'
 APP_STORE = 'https://apps.apple.com/app/id6833439652'
 # While LAUNCHED is False the store badges also say "Coming soon". The app is live on both stores. Ads and printed material use /get (get/index.html), which
@@ -283,7 +283,7 @@ def privacy(lang):
             ('8. Security',
              '<p>Data is sent over encrypted connections (HTTPS), and access to it is restricted by row-level security rules so users can only read and change what they are allowed to. No system is perfectly secure, so please use a strong, unique password and never share sign-in codes.</p>'),
             ('9. Children',
-             '<p>963 is not directed at children under 16, and we do not knowingly collect their personal information. If you believe a child has given us information, contact us and we will delete it.</p>'),
+             '<p>963 is not directed at children under 13, and we do not knowingly collect their personal information. If you believe a child has given us information, contact us and we will delete it.</p>'),
             ('10. Changes to this policy',
              '<p>We may update this policy from time to time. We will change the “Last updated” date above, and for significant changes we will notify you in the app.</p>'),
             ('11. Contact',
@@ -349,7 +349,7 @@ def privacy(lang):
             ('8. الأمان',
              '<p>تُرسل البيانات عبر اتصالات مشفّرة (HTTPS)، والوصول إليها مقيّد بقواعد أمان على مستوى الصفوف بحيث لا يقرأ المستخدم أو يغيّر إلا ما يُسمح له به. لا يوجد نظام آمن بالكامل، لذا استخدم كلمة مرور قوية وخاصة ولا تشارك رموز الدخول مع أحد.</p>'),
             ('9. الأطفال',
-             '<p>تطبيق <bdi>963</bdi> غير موجّه للأطفال دون 16 عاماً، ولا نجمع معلوماتهم عن قصد. إذا اعتقدت أن طفلاً أعطانا معلومات تواصل معنا وسنحذفها.</p>'),
+             '<p>تطبيق <bdi>963</bdi> غير موجّه للأطفال دون 13 عاماً، ولا نجمع معلوماتهم عن قصد. إذا اعتقدت أن طفلاً أعطانا معلومات تواصل معنا وسنحذفها.</p>'),
             ('10. التغييرات على هذه السياسة',
              '<p>قد نحدّث هذه السياسة من وقت لآخر. سنغيّر تاريخ «آخر تحديث» أعلاه، وسنُعلمك داخل التطبيق بالتغييرات المهمة.</p>'),
             ('11. التواصل',
@@ -375,7 +375,7 @@ def terms(lang):
         s = [
             ('1. Acceptance', '<p>By using the 963 app or website you agree to these Terms and to our <a href="privacy.html">Privacy Policy</a>. If you don’t agree, please don’t use 963.</p>'),
             ('2. What 963 is', '<p>963 is a classifieds and services platform with sections for cars, real estate, marketplace goods, equipment and services. It lets users post listings and wanted requests, exchange quotes and booking requests, chat, and rate each other. We are not a seller, buyer, landlord, broker, dealer or service provider: 963 is only a platform that connects people who offer something with people who need it.</p>'),
-            ('3. Accounts', '<p>You must be at least 16 years old. Your account details must be accurate and you must not impersonate anyone. You are responsible for keeping your password private and for all activity on your account. Business accounts must use their real business name. We may suspend or delete accounts that break these Terms.</p>'),
+            ('3. Accounts', '<p>You must be at least 13 years old. If you are under 18, you need your parent or guardian’s permission to use 963, and to buy, sell or meet anyone through it. Your account details must be accurate and you must not impersonate anyone. You are responsible for keeping your password private and for all activity on your account. Business accounts must use their real business name. We may suspend or delete accounts that break these Terms.</p>'),
             ('4. Review before publishing', '<p>Our team reviews listings and requests before they go live. We may reject them, set or change how long they stay live, or remove them at any time. Review does not mean we have verified, endorse or guarantee any listing, request or user. A “Verified” badge means only that we checked the identity of the account owner or business.</p>'),
             ('5. Listings and requests', ul(
                 'Listings and requests must be genuine, accurate and in the right section and category.',
@@ -409,7 +409,7 @@ def terms(lang):
         s = [
             ('1. القبول', '<p>باستخدامك تطبيق <bdi>963</bdi> أو موقعه فإنك توافق على هذه الشروط وعلى <a href="privacy.html">سياسة الخصوصية</a>. إن لم توافق عليها يرجى عدم استخدام <bdi>963</bdi>.</p>'),
             ('2. ما هو <bdi>963</bdi>', '<p><bdi>963</bdi> منصة إعلانات مبوّبة وخدمات تضم أقسام السيارات والعقارات والسوق والمعدات والخدمات. تتيح للمستخدمين نشر الإعلانات والطلبات، وتبادل عروض الأسعار وطلبات الحجز، والمحادثة، وتقييم بعضهم. لسنا بائعين ولا مشترين ولا مؤجّرين ولا وسطاء ولا معارض ولا مقدّمي خدمات، ويقتصر دورنا على أن نكون منصة تربط من يعرض شيئاً بمن يحتاجه.</p>'),
-            ('3. الحسابات', '<p>يجب ألا يقل عمرك عن 16 عاماً، وأن تكون بيانات حسابك صحيحة، وألا تنتحل شخصية أحد. أنت مسؤول عن سرية كلمة المرور وعن كل نشاط يتم عبر حسابك. يجب أن تستخدم الحسابات التجارية اسم النشاط الحقيقي. يحق لنا إيقاف أو حذف الحسابات المخالفة لهذه الشروط.</p>'),
+            ('3. الحسابات', '<p>يجب ألا يقل عمرك عن 13 عاماً، وإذا كان عمرك أقل من 18 عاماً فأنت بحاجة إلى إذن أحد والديك أو وليّ أمرك لاستخدام <bdi>963</bdi> وللبيع أو الشراء أو مقابلة أي شخص عبره. ويجب أن تكون بيانات حسابك صحيحة، وألا تنتحل شخصية أحد. أنت مسؤول عن سرية كلمة المرور وعن كل نشاط يتم عبر حسابك. يجب أن تستخدم الحسابات التجارية اسم النشاط الحقيقي. يحق لنا إيقاف أو حذف الحسابات المخالفة لهذه الشروط.</p>'),
             ('4. المراجعة قبل النشر', '<p>يراجع فريقنا الإعلانات والطلبات قبل نشرها، ويحق لنا رفضها أو تحديد مدة ظهورها أو تغييرها أو إزالتها في أي وقت. المراجعة لا تعني أننا تحققنا من أي إعلان أو طلب أو مستخدم أو أننا نضمنه. شارة «موثّق» تعني فقط أننا تحققنا من هوية صاحب الحساب أو نشاطه.</p>'),
             ('5. الإعلانات والطلبات', ul(
                 'يجب أن تكون الإعلانات والطلبات حقيقية ودقيقة وفي القسم والفئة المناسبين.',

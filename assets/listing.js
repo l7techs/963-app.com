@@ -174,6 +174,10 @@
     n.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
   }
   function fmt(s, k, v) { return s.replace('{' + k + '}', v); }
+  // "963" in the brand font (Lexend Bold, as on the app icon); the rest stays text.
+  function mark(s) {
+    return String(s).split(/(963)/).map(function (p) { return p === '963' ? h('span', { class: 'st-963', text: '963' }) : p; });
+  }
 
   // Constant SVG icons (no data inside).
   var ICONS = {
@@ -583,12 +587,12 @@
     return h('footer', { class: 'st-get' },
       h('div', { class: 'pattern', 'aria-hidden': 'true' }),
       h('img', { class: 'st-get-logo', src: '/assets/logo.png', alt: '963', width: 64, height: 64 }),
-      h('h2', null, t.getTitle),
+      h('h2', null, mark(t.getTitle)),
       h('p', { text: t.getBody }),
       storeButtons(true),
       h('div', { class: 'st-get-links' },
         h('a', { href: '/get?stay', text: t.getLink }), ' · ',
-        h('a', { href: lang === 'ar' ? '/ar/' : '/', text: t.aboutSite })
+        h('a', { href: lang === 'ar' ? '/ar/' : '/' }, mark(t.aboutSite))
       )
     );
   }
@@ -731,7 +735,7 @@
       storeButtons(false),
       h('div', { class: 'st-get-links' },
         h('a', { href: '/get?stay', text: t.getLink }), ' · ',
-        h('a', { href: lang === 'ar' ? '/ar/' : '/', text: t.aboutSite })
+        h('a', { href: lang === 'ar' ? '/ar/' : '/' }, mark(t.aboutSite))
       )
     ));
   }

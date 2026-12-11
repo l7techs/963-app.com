@@ -307,9 +307,21 @@ button.st-stat:active { transform: scale(.97); }
 .st-btn-soft { background: var(--st-chip); color: var(--st-text); }
 .st-btn-line { background: var(--st-card); color: var(--st-primary); border-color: #c9d8d3; }
 .st-btn-wa { background: var(--st-wa); color: #fff; }
-.st-btn-store { background: rgba(255, 255, 255, .06); color: #f2efe4; border-color: rgba(217, 201, 156, .3); }
-.st-btn-store span { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; font-family: "Inter", sans-serif; direction: ltr; }
-.st-btn-store small { font-size: 10.5px; font-weight: 500; opacity: .75; font-family: var(--font); }
+/* App store buttons read like the stores' own badges in every language: logo first, then the label over the store name.
+   Both buttons start their content at the same point (half the button minus half the widest content), so the logos
+   line up under each other and the group still looks centred. */
+.st-btn-store { background: rgba(255, 255, 255, .06); color: #f2efe4; border-color: rgba(217, 201, 156, .3);
+                direction: ltr; justify-content: flex-start; gap: 12px; padding-left: max(18px, calc(50% - 68px)); }
+.st-btn-store .ic { width: 24px; height: 24px; flex: 0 0 auto; }
+.st-btn-store span { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.1; font-family: "Inter", sans-serif; font-size: 16px; }
+.st-btn-store small { font-size: 11px; font-weight: 500; opacity: .75; font-family: var(--font); line-height: 1.2; }
+
+/* "963" as on the app icon: Lexend Bold; gold foil in headings. */
+.st-963 { font-family: "Lexend", "Inter", sans-serif; font-weight: 700; letter-spacing: -.01em; direction: ltr; unicode-bidi: isolate; }
+.st-get h2 .st-963 {
+  background: linear-gradient(135deg, #fff4d2 0%, #d6c08a 30%, #f7eac4 50%, #b49e68 72%, #8e7a4c 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
 
 /* Get the 963 app */
 .st-get {

@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Lexend:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
   body { min-height: 100vh; display: grid; place-items: center; background: radial-gradient(ellipse at top, #0b5a4d, #00201d 70%); color: #f2efe4; }
@@ -47,15 +47,15 @@ if (/^\/listing(\/|$)/.test(location.pathname)) {
   var lid = (location.pathname.match(/^\/listing\/([0-9a-f-]{36})\/?$/i) || [])[1] || new URLSearchParams(location.search).get("id");
   if (lid && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(lid)) {
     document.documentElement.classList.add("is-store", "is-web-listing");
-    ["/assets/store.css?v=2", "/assets/listing.css?v=2"].forEach(function (h) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l); });
-    var s = document.createElement("script"); s.src = "/assets/listing.js?v=2"; s.defer = true; document.head.appendChild(s);
+    ["/assets/store.css?v=3", "/assets/listing.css?v=2"].forEach(function (h) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l); });
+    var s = document.createElement("script"); s.src = "/assets/listing.js?v=3"; s.defer = true; document.head.appendChild(s);
   }
 }
 else if (/^\/s\/[a-z0-9-]+\/?$/i.test(location.pathname)) {
   // A store page, https://963-app.com/s/<slug>: assets/store.js and store.css draw it.
   document.documentElement.classList.add("is-store");
-  var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/store.css"; document.head.appendChild(l);
-  var s = document.createElement("script"); s.src = "/assets/store.js"; s.defer = true; document.head.appendChild(s);
+  var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/assets/store.css?v=3"; document.head.appendChild(l);
+  var s = document.createElement("script"); s.src = "/assets/store.js?v=3"; s.defer = true; document.head.appendChild(s);
 }
 </script>
 </head>

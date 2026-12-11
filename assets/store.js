@@ -263,7 +263,46 @@
       return r.json();
     });
   }
-  // Counts a view / QR scan / call / WhatsApp tap / share. Never breaks the page.
+  // A random id for this browser, kept in localStorage, so repeat visits count as one visitor. Not tied to anyone.
+  function visitorId() {
+    try {
+      var v = localStorage.getItem('963_vid');
+      if (v && /^[0-9a-f-]{36}$/i.test(v)) return v;
+      v = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+        : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+            var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+      localStorage.setItem('963_vid', v);
+      return v;
+    } catch (e) { return null; }
+  }
+
+  // What brought the visitor: the store's QR, a utm_source, the app whose in-app browser this is, or the site
+  // that linked here. Kept for the tab (sessionStorage), so moving between the store and its listings keeps it.
+  function referrerOf() {
+    if (FROM_QR) return 'qr';
+    var key = '963_ref_' + SLUG;
+    try { var kept = sessionStorage.getItem(key); if (kept) return kept; } catch (e) { /* ignore */ }
+    var utm = (params.get('utm_source') || '').toLowerCase();
+    var ua = navigator.userAgent || '';
+    var host = '';
+    try { host = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch (e) { /* ignore */ }
+    var all = utm + ' ' + host;
+    var ref =
+      /whatsapp|wa\.me/.test(all) || /WhatsApp/i.test(ua) ? 'whatsapp'
+      : /instagram/.test(all) || /Instagram/i.test(ua) ? 'instagram'
+      : /facebook|(^|\.)fb\.(com|me)|messenger/.test(all) || /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) ? 'facebook'
+      : /telegram|(^|\.)t\.me/.test(all) || /Telegram/i.test(ua) ? 'telegram'
+      : /tiktok/.test(all) || /musical_ly|TikTok|BytedanceWebview/i.test(ua) ? 'tiktok'
+      : /(^|\.)google\./.test(host) || utm === 'google' ? 'google'
+      : host && host !== location.hostname && host !== 'www.' + location.hostname ? 'other'
+      : utm ? 'other'
+      : 'direct';
+    try { sessionStorage.setItem(key, ref); } catch (e) { /* ignore */ }
+    return ref;
+  }
+
+  // Counts a view / QR scan / call / WhatsApp tap / share, with where it came from (source, referrer) and the
+  // browser's visitor id (track_store_event, 20261211000005 in the app repo). Never breaks the page.
   function track(type) {
     if (!state.store) return;
     try {
@@ -271,7 +310,7 @@
         method: 'POST',
         keepalive: true,
         headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_store_id: state.store.id, p_type: type })
+        body: JSON.stringify({ p_store_id: state.store.id, p_type: type, p_source: 'web', p_referrer: referrerOf(), p_visitor: visitorId() })
       }).catch(function () {});
     } catch (e) { /* ignore */ }
   }

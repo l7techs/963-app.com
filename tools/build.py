@@ -22,8 +22,8 @@ PROVIDER_EN = 'Mohamad Anas Yagop (L7 Techs)'
 PROVIDER_AR = '<span dir="ltr">Mohamad Anas Yagop (L7 Techs)</span>'
 UPDATED_EN = 'December 11, 2026'
 UPDATED_AR = '11 كانون الأول 2026'
-PRIVACY_UPDATED_EN = 'December 11, 2026'
-PRIVACY_UPDATED_AR = '11 كانون الأول 2026'
+PRIVACY_UPDATED_EN = 'December 16, 2026'
+PRIVACY_UPDATED_AR = '16 كانون الأول 2026'
 PLAY = 'https://play.google.com/store/apps/details?id=com.l7techs.app963'
 APP_STORE = 'https://apps.apple.com/app/id6833439652'
 # While LAUNCHED is False the store badges also say "Coming soon". The app is live on both stores. Ads and printed material use /get (get/index.html), which
@@ -237,6 +237,9 @@ def privacy(lang):
                  '<strong>Bookings:</strong> the dates or time slot, the note and the contact number you add to a booking request.',
                  '<strong>Chat messages</strong> you exchange with other users in the app, including any photos you send.',
                  '<strong>Ratings and reviews</strong> you write about other users.',
+                 '<strong>Jobs:</strong> job offers you post (employer, job details, salary, and optional gender and age requirements) and posts saying you are looking for work (the work you want, your experience, and optional gender and birth year, shown as an age).',
+                 '<strong>Job applications:</strong> when you apply in the app, your name, an optional phone number, your message and, if you attach it, your CV, plus the status of the application.',
+                 '<strong>CV:</strong> the PDF file you upload as your CV. It may contain whatever you put in it, such as contact details, work history, education or a photo, so include only what you want employers to see.',
                  '<strong>Reports and messages:</strong> reports you send about listings, requests or users, and what you send through Contact Us or an account deletion request.') +
              '<p><strong>Information collected automatically</strong></p>' + ul(
                  '<strong>Location (only if you allow it):</strong> your device location while you use the app, to show listings near you on the map and to pin your listing. We do not collect location in the background, and the app works without it.',
@@ -245,35 +248,39 @@ def privacy(lang):
                  '<strong>Ad views and taps:</strong> the promoted ads in the app are chosen by our team; we count how often each is shown and tapped, per day and in total. No advertising network or tracker is used.',
                  '<strong>App use:</strong> on first use the app creates a random identifier for that installation (not a device identifier). On each day you open the app we record it with the platform (Android or iOS) and, if you are signed in, your account, to count daily and monthly users. With the same identifier we record which parts of the app are used (for example opening a section, a filter, a listing or request form, sign-in screens, notifications and shared links), to learn which features help people. Clearing the app’s data or reinstalling it creates a new identifier.',
                  '<strong>Searches:</strong> the text you type in the listing search, the section and how many results it found, with the same installation identifier and your account if you are signed in, to learn what people look for and what they can’t find. A search that contains a phone number is not kept.',
+                 '<strong>CV opens:</strong> each time someone other than you opens your CV, we record who opened it and when, so misuse can be traced.',
                  '<strong>Device token:</strong> a push-notification token for your device, removed when you sign out.',
                  '<strong>Technical data:</strong> our servers and providers process your IP address and basic device and request information to deliver the service and keep it secure.') +
              '<p>We do not sell your personal information.</p>'),
             ('2. How we use information', ul(
                 'To create and run your account and sign you in.',
                 'To publish your listings and requests after our team reviews them, and to remove content that breaks our <a href="terms.html">Terms</a>.',
-                'To deliver chat messages, quotes and booking requests between users.',
+                'To deliver chat messages, quotes and booking requests between users, and job applications to the employer you apply to.',
+                '<strong>AI features:</strong> when you type a long search (three or more words) while signed in, the search text may be sent to an AI service provider (Anthropic) to turn it into search filters; the search text is not stored by us for this. When you write to the 963 team in the support chat or on WhatsApp, the team may use the same provider to suggest a draft reply, which sends it the text of that conversation. A team member reads every reply and sends it themselves.',
                 'To show listings near you when you allow location.',
                 'To send the notifications the service relies on: new messages, quotes, bookings, listing and request approvals, matches for saved searches, and for our team, new content to review and reports.',
                 'To answer your messages and requests.',
                 'To prevent fraud, spam and abuse, and to keep the service secure. When a conversation is reported, our team may read it to handle the report.',
                 'To understand how the app is used and improve it, for example how many people use it each day and which searches find nothing. Only our admin team sees app-use and search records, and they are never used for advertising.')),
             ('3. What other users see',
-             '<p>When you publish a listing or request, its details and photos, governorate, city, map location (if you set one), your display or business name, profile photo, bio, ratings and the contact numbers you add are public. Chat messages are seen only by the people in the conversation. A booking request is seen by you and the listing owner. Your email address and the phone number on your account are never shown to other users unless you add them yourself.</p><p>When you call, message or meet another user, or give them your number, address or other details, what they do with it is their responsibility, not 963’s. Share only what the deal needs.</p>'),
+             '<p>When you publish a listing or request, its details and photos, governorate, city, map location (if you set one), your display or business name, profile photo, bio, ratings and the contact numbers you add are public. Chat messages are seen only by the people in the conversation. A booking request is seen by you and the listing owner. Your email address and the phone number on your account are never shown to other users unless you add them yourself.</p><p>When you call, message or meet another user, or give them your number, address or other details, what they do with it is their responsibility, not 963’s. Share only what the deal needs.</p><p><strong>Jobs:</strong> job offers and job-seeker posts are public like other listings and requests. A job application, and the CV attached to it, is seen only by you, the employer you applied to and our admin team. A CV attached to a live job-seeker post can be opened by signed-in users. CVs are kept in private storage, are never public on the web, and are not sold or used for advertising.</p>'),
             ('4. Service providers we share data with',
              '<p>We share information only with providers who help us run 963, and only as needed:</p>' + ul(
                  '<strong>Supabase</strong>: database, authentication and file storage (hosts account data, listings, messages and photos).',
                  '<strong>Google Firebase Cloud Messaging</strong> and <strong>Apple Push Notification service</strong>: delivering push notifications.',
                  '<strong>Google</strong> and <strong>Apple</strong>: only if you choose to sign in with them.',
-                 '<strong>Map tile provider</strong>: when you open a map, map images are loaded from the provider, which receives your IP address and the map area shown.') +
+                 '<strong>Map tile provider</strong>: when you open a map, map images are loaded from the provider, which receives your IP address and the map area shown.',
+                 '<strong>Anthropic</strong>: the AI features described above (the text of long searches, and support or WhatsApp conversations when the team asks for a draft reply).') +
              '<p>When you tap Call or WhatsApp, your phone app or WhatsApp opens and their own privacy terms apply. We may also disclose information if required by law or to protect the rights and safety of our users.</p>'),
             ('5. International transfers',
              '<p>Our providers may process data on servers outside your country (our database is hosted in the European Union). We rely on providers that apply industry-standard safeguards.</p>'),
             ('6. Retention', ul(
                 'Account data is kept while your account is active.',
                 'App-use records are deleted after 400 days and search records after 180 days. When you delete your account they are no longer linked to it.',
+                'Your CV is kept until you delete it, until you delete your account, or 12 months after it was last used (uploaded, attached to an application or a live post, or kept with “Keep my CV”); we remind you a month before. Job applications are kept until the account is deleted, and records of who opened a CV for 24 months.',
                 'Listings and requests stay until you delete them or their duration ends; ended, sold or rented-out listings are hidden from the public but kept in your account until you delete them.',
                 'Chat messages are kept while both accounts exist. When you delete your account, your messages are deleted.',
-                'When you delete your account, your profile, listings, requests, quotes, bookings, messages, photos, favourites, saved searches, notifications and device tokens are permanently deleted. Reviews you wrote are deleted. Messages you sent to our support team may be kept, no longer linked to your account, only as long as needed to handle them or as required by law.',
+                'When you delete your account, your profile, listings, requests, quotes, bookings, messages, photos, favourites, saved searches, notifications, device tokens, job applications and CV are permanently deleted. Reviews you wrote are deleted. Messages you sent to our support team may be kept, no longer linked to your account, only as long as needed to handle them or as required by law.',
                 'Backups maintained by our providers are overwritten on their regular schedule.')),
             ('7. Your rights and choices', ul(
                 '<strong>Access and correct:</strong> view and edit your profile, listings and requests in the app at any time.',
@@ -304,6 +311,9 @@ def privacy(lang):
                  '<strong>الحجوزات:</strong> التواريخ أو الموعد، والملاحظة ورقم التواصل الذي تضيفه لطلب الحجز.',
                  '<strong>رسائل المحادثة</strong> التي تتبادلها مع المستخدمين الآخرين داخل التطبيق، ومنها الصور التي ترسلها.',
                  '<strong>التقييمات</strong> التي تكتبها عن المستخدمين الآخرين.',
+                 '<strong>الوظائف:</strong> عروض العمل التي تنشرها (جهة العمل وتفاصيل الوظيفة والراتب، وشروط اختيارية للجنس والعمر)، والمنشورات التي تقول فيها إنك تبحث عن عمل (العمل الذي تريده وخبرتك، والجنس وسنة الميلاد اختيارياً، وتظهر كعمر).',
+                 '<strong>طلبات التوظيف:</strong> عندما تتقدّم لوظيفة داخل التطبيق: اسمك ورقم هاتف اختياري ورسالتك، وسيرتك الذاتية إن أرفقتها، وحالة الطلب.',
+                 '<strong>السيرة الذاتية:</strong> ملف PDF الذي ترفعه كسيرة ذاتية. قد يحتوي على كل ما تضعه فيه، مثل بيانات التواصل والخبرات والتعليم أو صورة، فضع فيه فقط ما تريد أن يراه أصحاب العمل.',
                  '<strong>البلاغات والرسائل:</strong> البلاغات عن الإعلانات أو الطلبات أو المستخدمين، وما ترسله عبر «اتصل بنا» أو طلب حذف الحساب.') +
              '<p><strong>معلومات تُجمع تلقائياً</strong></p>' + ul(
                  '<strong>الموقع (فقط إذا سمحت بذلك):</strong> موقع جهازك أثناء استخدام التطبيق، لعرض الإعلانات القريبة على الخريطة ولتحديد مكان إعلانك. لا نجمع الموقع في الخلفية، والتطبيق يعمل بدونه.',
@@ -312,35 +322,39 @@ def privacy(lang):
                  '<strong>مشاهدات الإعلانات الترويجية والضغط عليها:</strong> يختار فريقنا الإعلانات الترويجية في التطبيق، ونحسب عدد مرات ظهور كل منها والضغط عليه، يومياً وبشكل إجمالي. لا نستخدم أي شبكة إعلانية أو أداة تتبّع.',
                  '<strong>استخدام التطبيق:</strong> ينشئ التطبيق عند أول استخدام رقماً عشوائياً لذلك التثبيت (ليس معرّفاً للجهاز). في كل يوم تفتح فيه التطبيق نسجّله مع نوع الجهاز (أندرويد أو iOS) وحسابك إن كنت مسجّلاً، لنعرف عدد المستخدمين يومياً وشهرياً. ونسجّل مع الرقم نفسه أجزاء التطبيق المستخدمة (مثل فتح قسم أو فلتر أو نموذج إعلان أو طلب، وشاشات تسجيل الدخول، والإشعارات والروابط المشاركة)، لنعرف أي الميزات تفيد الناس. حذف بيانات التطبيق أو إعادة تثبيته يُنشئ رقماً جديداً.',
                  '<strong>عمليات البحث:</strong> النص الذي تكتبه في البحث عن الإعلانات والقسم وعدد النتائج، مع رقم التثبيت نفسه وحسابك إن كنت مسجّلاً، لنعرف ما يبحث عنه الناس وما لا يجدونه. لا نحفظ أي بحث يحتوي رقم هاتف.',
+                 '<strong>فتح السيرة الذاتية:</strong> في كل مرة يفتح فيها شخص غيرك سيرتك الذاتية نسجّل من فتحها ومتى، لتتبّع أي إساءة استخدام.',
                  '<strong>رمز الجهاز:</strong> رمز لإرسال الإشعارات إلى جهازك، يُحذف عند تسجيل الخروج.',
                  '<strong>بيانات تقنية:</strong> تعالج خوادمنا ومزوّدونا عنوان IP ومعلومات أساسية عن الجهاز والطلبات لتقديم الخدمة وحمايتها.') +
              '<p>لا نبيع معلوماتك الشخصية.</p>'),
             ('2. كيف نستخدم المعلومات', ul(
                 'لإنشاء حسابك وتشغيله وتسجيل دخولك.',
                 'لنشر إعلاناتك وطلباتك بعد مراجعة فريقنا لها، ولإزالة المحتوى المخالف <a href="terms.html">للشروط</a>.',
-                'لإيصال رسائل المحادثة وعروض الأسعار وطلبات الحجز بين المستخدمين.',
+                'لإيصال رسائل المحادثة وعروض الأسعار وطلبات الحجز بين المستخدمين، وطلبات التوظيف إلى صاحب العمل الذي تتقدّم إليه.',
+                '<strong>ميزات الذكاء الاصطناعي:</strong> عندما تكتب بحثاً طويلاً (ثلاث كلمات أو أكثر) وأنت مسجّل الدخول، قد يُرسل نص البحث إلى مزوّد خدمة ذكاء اصطناعي (Anthropic) ليحوّله إلى فلاتر البحث، ولا نخزّن نص البحث لهذا الغرض. وعندما تراسل فريق <bdi>963</bdi> في محادثة الدعم أو على واتساب، قد يستعين الفريق بالمزوّد نفسه لاقتراح مسودة ردّ، فيُرسل إليه نص تلك المحادثة. يقرأ أحد أعضاء الفريق كل ردّ ويرسله بنفسه.',
                 'لعرض الإعلانات القريبة منك عندما تسمح بالموقع.',
                 'لإرسال الإشعارات التي تعتمد عليها الخدمة: الرسائل الجديدة، عروض الأسعار، الحجوزات، الموافقة على الإعلانات والطلبات، الإعلانات المطابقة لعمليات البحث المحفوظة، ولفريقنا: المحتوى الجديد الذي ينتظر المراجعة والبلاغات.',
                 'للرد على رسائلك وطلباتك.',
                 'لمنع الاحتيال والرسائل المزعجة وإساءة الاستخدام وحماية الخدمة. عند الإبلاغ عن محادثة قد يقرؤها فريقنا لمعالجة البلاغ.',
                 'لفهم طريقة استخدام التطبيق وتحسينه، مثل عدد من يستخدمونه يومياً وعمليات البحث التي لا تجد نتائج. لا يرى سجلات الاستخدام والبحث إلا فريق الإدارة، ولا تُستخدم للإعلانات أبداً.')),
             ('3. ما يراه المستخدمون الآخرون',
-             '<p>عندما تنشر إعلاناً أو طلباً تصبح تفاصيله وصوره والمحافظة والمدينة والموقع على الخريطة (إن حددته) واسمك أو اسم نشاطك وصورتك ونبذتك وتقييماتك وأرقام التواصل التي تضيفها ظاهرة للعموم. رسائل المحادثة يراها طرفا المحادثة فقط. طلب الحجز تراه أنت وصاحب الإعلان. لا يظهر بريدك الإلكتروني ولا رقم هاتف حسابك لأي مستخدم إلا إذا أضفته بنفسك.</p><p>عندما تتصل بمستخدم آخر أو تراسله أو تلتقي به أو تعطيه رقمك أو عنوانك أو بيانات أخرى، فما يفعله بها مسؤوليته هو وليس مسؤولية <bdi>963</bdi>. شارك فقط ما تحتاجه الصفقة.</p>'),
+             '<p>عندما تنشر إعلاناً أو طلباً تصبح تفاصيله وصوره والمحافظة والمدينة والموقع على الخريطة (إن حددته) واسمك أو اسم نشاطك وصورتك ونبذتك وتقييماتك وأرقام التواصل التي تضيفها ظاهرة للعموم. رسائل المحادثة يراها طرفا المحادثة فقط. طلب الحجز تراه أنت وصاحب الإعلان. لا يظهر بريدك الإلكتروني ولا رقم هاتف حسابك لأي مستخدم إلا إذا أضفته بنفسك.</p><p>عندما تتصل بمستخدم آخر أو تراسله أو تلتقي به أو تعطيه رقمك أو عنوانك أو بيانات أخرى، فما يفعله بها مسؤوليته هو وليس مسؤولية <bdi>963</bdi>. شارك فقط ما تحتاجه الصفقة.</p><p><strong>الوظائف:</strong> عروض العمل ومنشورات الباحثين عن عمل عامة مثل باقي الإعلانات والطلبات. أما طلب التوظيف والسيرة الذاتية المرفقة به فلا يراهما إلا أنت وصاحب العمل الذي تقدّمت إليه وفريق الإدارة. ويمكن للمستخدمين المسجّلين فتح السيرة الذاتية المرفقة بمنشور بحث عن عمل ما دام منشوراً. تُحفظ السير الذاتية في تخزين خاص، ولا تكون متاحة للعموم على الإنترنت، ولا تُباع ولا تُستخدم للإعلانات.</p>'),
             ('4. مزوّدو الخدمات الذين نشاركهم البيانات',
              '<p>نشارك المعلومات فقط مع المزوّدين الذين يساعدوننا في تشغيل <bdi>963</bdi>، وبقدر الحاجة:</p>' + ul(
                  '<strong>Supabase</strong>: قاعدة البيانات وتسجيل الدخول وتخزين الملفات (تستضيف بيانات الحسابات والإعلانات والرسائل والصور).',
                  '<strong>Google Firebase Cloud Messaging</strong> و<strong>Apple Push Notification service</strong>: إيصال الإشعارات.',
                  '<strong>Google</strong> و<strong>Apple</strong>: فقط إذا اخترت تسجيل الدخول عبرهما.',
-                 '<strong>مزوّد صور الخريطة</strong>: عند فتح الخريطة تُحمَّل صورها من المزوّد، فيستلم عنوان IP ومنطقة الخريطة المعروضة.') +
+                 '<strong>مزوّد صور الخريطة</strong>: عند فتح الخريطة تُحمَّل صورها من المزوّد، فيستلم عنوان IP ومنطقة الخريطة المعروضة.',
+                 '<strong>Anthropic</strong>: ميزات الذكاء الاصطناعي الموضّحة أعلاه (نص عمليات البحث الطويلة، ومحادثات الدعم أو واتساب عندما يطلب الفريق مسودة ردّ).') +
              '<p>عند الضغط على «اتصال» أو «واتساب» يُفتح تطبيق الهاتف أو واتساب وتنطبق شروط الخصوصية الخاصة بهما. وقد نكشف معلومات إذا طلب القانون ذلك أو لحماية حقوق مستخدمينا وسلامتهم.</p>'),
             ('5. نقل البيانات خارج بلدك',
              '<p>قد يعالج مزوّدونا البيانات على خوادم خارج بلدك (قاعدة بياناتنا مستضافة في الاتحاد الأوروبي). نعتمد على مزوّدين يطبّقون معايير حماية معروفة في هذا المجال.</p>'),
             ('6. مدة الاحتفاظ', ul(
                 'نحتفظ ببيانات الحساب ما دام الحساب فعالاً.',
                 'تُحذف سجلات استخدام التطبيق بعد 400 يوم وسجلات البحث بعد 180 يوماً، ولا تبقى مرتبطة بحسابك بعد حذفه.',
+                'نحتفظ بسيرتك الذاتية حتى تحذفها، أو تحذف حسابك، أو بعد 12 شهراً من آخر استخدام لها (رفعها، أو إرفاقها بطلب توظيف أو بمنشور قائم، أو الإبقاء عليها بزر «الاحتفاظ بسيرتي الذاتية»)، ونذكّرك قبل شهر. وتبقى طلبات التوظيف حتى حذف الحساب، وسجلات من فتح السيرة الذاتية 24 شهراً.',
                 'تبقى الإعلانات والطلبات حتى تحذفها أو تنتهي مدتها؛ الإعلانات المنتهية أو المباعة أو المؤجَّرة تُخفى عن العموم وتبقى في حسابك حتى تحذفها.',
                 'تبقى رسائل المحادثة ما دام الحسابان موجودين، وتُحذف رسائلك عند حذف حسابك.',
-                'عند حذف حسابك يُحذف نهائياً ملفك الشخصي وإعلاناتك وطلباتك وعروضك وحجوزاتك ورسائلك وصورك ومفضلتك وعمليات البحث المحفوظة والإشعارات ورموز الأجهزة، وتُحذف التقييمات التي كتبتها. قد نحتفظ برسائلك إلى فريق الدعم، دون ربطها بحسابك، فقط بقدر ما نحتاج لمعالجتها أو بقدر ما يطلبه القانون.',
+                'عند حذف حسابك يُحذف نهائياً ملفك الشخصي وإعلاناتك وطلباتك وعروضك وحجوزاتك ورسائلك وصورك ومفضلتك وعمليات البحث المحفوظة والإشعارات ورموز الأجهزة وطلبات التوظيف والسيرة الذاتية، وتُحذف التقييمات التي كتبتها. قد نحتفظ برسائلك إلى فريق الدعم، دون ربطها بحسابك، فقط بقدر ما نحتاج لمعالجتها أو بقدر ما يطلبه القانون.',
                 'النسخ الاحتياطية لدى مزوّدينا تُستبدل وفق جدولها المعتاد.')),
             ('7. حقوقك وخياراتك', ul(
                 '<strong>الاطلاع والتصحيح:</strong> يمكنك عرض ملفك وإعلاناتك وطلباتك وتعديلها في التطبيق في أي وقت.',

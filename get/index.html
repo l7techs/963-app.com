@@ -9,7 +9,8 @@
      to the App Store, everything else sees both buttons and a QR code of this page. Hand-written; the store links are
      the same as PLAY / APP_STORE in tools/build.py. Add ?stay to see the page on a phone without being redirected.
      utm_* parameters (for example ?utm_source=meta&utm_campaign=syria_launch) are passed to Google Play as the install
-     referrer, so Play Console shows installs per campaign. -->
+     referrer, so Play Console shows installs per campaign. Each visit (except ?stay) adds one to a daily total per
+     utm tags and phone type in Supabase (track_web_visit); nothing about the visitor is kept. -->
 <meta name="description" content="حمّل تطبيق 963 المجاني للسيارات والعقارات والأغراض والمعدات والخدمات في سوريا — Get the free 963 app">
 <meta property="og:title" content="حمّل 963 · Get the 963 app">
 <meta property="og:description" content="سيارات وعقارات وأغراض ومعدات وخدمات في سوريا — Cars, real estate, goods, equipment and services in Syria">
@@ -39,6 +40,23 @@
   window.__get = { play: play, appStore: APP_STORE, os: isAndroid ? 'android' : isIOS ? 'ios' : 'other' };
   document.documentElement.className = 'os-' + window.__get.os;
   if (q.has('stay')) return;
+  // Count the visit: one more in today's total for this link's tags and phone type (track_web_visit in the app
+  // repo, migration 20261219000001). No identifier is sent or kept. keepalive lets it finish after the redirect.
+  try {
+    var KEY = 'sb_publishable_jrvguGprMOfc_y-PUZTp3g_q28TwIH6';
+    fetch('https://dphxtxoqbdkdffvwylhi.supabase.co/rest/v1/rpc/track_web_visit', {
+      method: 'POST',
+      keepalive: true,
+      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        p_page: 'get',
+        p_source: q.get('utm_source') || (document.referrer ? 'web' : 'direct'),
+        p_campaign: q.get('utm_campaign'),
+        p_content: q.get('utm_content'),
+        p_os: window.__get.os
+      })
+    }).catch(function () {});
+  } catch (e) { /* never blocks the redirect */ }
   if (isAndroid) location.replace(play);
   else if (isIOS) location.replace(APP_STORE);
 })();

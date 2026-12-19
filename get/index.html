@@ -41,7 +41,17 @@
   document.documentElement.className = 'os-' + window.__get.os;
   if (q.has('stay')) return;
   // Count the visit: one more in today's total for this link's tags and phone type (track_web_visit in the app
-  // repo, migration 20261219000001). No identifier is sent or kept. keepalive lets it finish after the redirect.
+  // repo, migration 20261219000001). No identifier is sent or kept. Phones leave for the store when the count
+  // has gone through, or after 0.7 s at the latest: in-app browsers (Facebook, Instagram) often drop a request
+  // that is still on its way when the page leaves.
+  var gone = false;
+  function go() {
+    if (gone) return;
+    gone = true;
+    if (isAndroid) location.replace(play);
+    else if (isIOS) location.replace(APP_STORE);
+  }
+  setTimeout(go, 700);
   try {
     var KEY = 'sb_publishable_jrvguGprMOfc_y-PUZTp3g_q28TwIH6';
     fetch('https://dphxtxoqbdkdffvwylhi.supabase.co/rest/v1/rpc/track_web_visit', {
@@ -55,10 +65,8 @@
         p_content: q.get('utm_content'),
         p_os: window.__get.os
       })
-    }).catch(function () {});
-  } catch (e) { /* never blocks the redirect */ }
-  if (isAndroid) location.replace(play);
-  else if (isIOS) location.replace(APP_STORE);
+    }).then(go, go);
+  } catch (e) { go(); }
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -10,7 +10,10 @@
      the same as PLAY / APP_STORE in tools/build.py. Add ?stay to see the page on a phone without being redirected.
      utm_* parameters (for example ?utm_source=meta&utm_campaign=syria_launch) are passed to Google Play as the install
      referrer, so Play Console shows installs per campaign. Each visit (except ?stay) adds one to a daily total per
-     utm tags and phone type in Supabase (track_web_visit); nothing about the visitor is kept. -->
+     utm tags and phone type in Supabase (track_web_visit); nothing about the visitor is kept there.
+     The Meta Pixel (963 Website, 1541249911233605, in the 963 business) sends a PageView to Meta on every visit,
+     including ?stay, so Meta can count landing page views for the ads. Phones wait for it to load before leaving
+     for the store (see go() below). -->
 <meta name="description" content="حمّل تطبيق 963 المجاني للسيارات والعقارات والأغراض والمعدات والخدمات في سوريا — Get the free 963 app">
 <meta property="og:title" content="حمّل 963 · Get the 963 app">
 <meta property="og:description" content="سيارات وعقارات وأغراض ومعدات وخدمات في سوريا — Cars, real estate, goods, equipment and services in Syria">
@@ -22,6 +25,23 @@
 <link rel="canonical" href="https://963-app.com/get">
 <link rel="icon" type="image/png" sizes="256x256" href="/assets/logo.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1541249911233605');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1541249911233605&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <script>
 (function () {
   // Runs before anything else loads, so phones leave for the store at once.
@@ -41,17 +61,24 @@
   document.documentElement.className = 'os-' + window.__get.os;
   if (q.has('stay')) return;
   // Count the visit: one more in today's total for this link's tags and phone type (track_web_visit in the app
-  // repo, migration 20261219000001). No identifier is sent or kept. Phones leave for the store when the count
-  // has gone through, or after 0.7 s at the latest: in-app browsers (Facebook, Instagram) often drop a request
-  // that is still on its way when the page leaves.
-  var gone = false;
+  // repo, migration 20261219000001). No identifier is sent or kept. Phones leave for the store when both the count
+  // has gone through and the Meta Pixel has loaded and sent its PageView (a short pause after fbevents.js loads), or
+  // after 1.5 s at the latest: in-app browsers (Facebook, Instagram) often drop a request that is still on its way
+  // when the page leaves, and Meta only counts a landing page view if the pixel fired.
+  var gone = false, waiting = 2;
   function go() {
     if (gone) return;
     gone = true;
     if (isAndroid) location.replace(play);
     else if (isIOS) location.replace(APP_STORE);
   }
-  setTimeout(go, 700);
+  function done() { if (--waiting <= 0) go(); }
+  setTimeout(go, 1500);
+  var fbs = document.querySelector('script[src*="fbevents.js"]');
+  if (fbs) {
+    fbs.addEventListener('load', function () { setTimeout(done, 250); });
+    fbs.addEventListener('error', done);
+  } else done();
   try {
     var KEY = 'sb_publishable_jrvguGprMOfc_y-PUZTp3g_q28TwIH6';
     fetch('https://dphxtxoqbdkdffvwylhi.supabase.co/rest/v1/rpc/track_web_visit', {
@@ -65,8 +92,8 @@
         p_content: q.get('utm_content'),
         p_os: window.__get.os
       })
-    }).then(go, go);
-  } catch (e) { go(); }
+    }).then(done, done);
+  } catch (e) { done(); }
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

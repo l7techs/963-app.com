@@ -7,6 +7,8 @@ var p=new URLSearchParams(location.search);
   if(!/^[a-z0-9-]+$/.test(x))return;
   var f=document.createElement('iframe');f.width=+p.get('w')||390;f.height=+p.get('h')||700;
   f.src='/s/'+x+'?cover='+encodeURIComponent(p.get('cover')||'new')+'&lang='+(p.get('lang')==='en'?'en':'ar')+(p.has('ar')?'&ar='+(+p.get('ar')):'');
+  var z=+p.get('z')||1;
+  if(z<1){f.style.transform='scale('+z+')';f.style.transformOrigin='0 0';f.style.margin='0 '+(-f.width*(1-z))+'px '+(-f.height*(1-z))+'px 0';}
   document.body.appendChild(f);
 });
 </script>

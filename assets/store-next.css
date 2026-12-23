@@ -428,6 +428,9 @@ button.st-stat:active { transform: scale(.97); }
   .st-cover .st-cover-mirror { display: none; }
 }
 .st.fit .st-hero { min-height: var(--st-photo-h); padding-bottom: 20px; }
+/* The name has its own direction (dir, set in store.js) so a long one is cut at its end; it still starts at the logo. */
+html[dir="ltr"] .st-id h1 { text-align: left; }
+html[dir="rtl"] .st-id h1 { text-align: right; }
 .st.fit .st-id h1 { text-shadow: none; filter: drop-shadow(0 1px 5px rgba(0, 0, 0, .55)); } /* text-shadow is cut into a box */
 .st.fit.compact .st-hero { padding: calc(var(--st-bar) + var(--st-safe-top)) 0 10px; }
 .st.compact .st-id { align-items: center; gap: 10px; }

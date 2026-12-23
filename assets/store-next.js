@@ -612,7 +612,7 @@
     var hero = el.hero = h('section', { class: 'st-hero' },
       h('div', { class: 'st-id' },
         h('div', { class: 'st-logo' }, a.logo_url ? img(a.logo_url, name) : icon('store')),
-        h('div', { class: 'st-id-text' }, h('h1', null, h('bdi', { text: name })), chips)
+        h('div', { class: 'st-id-text' }, h('h1', { dir: /^[^A-Za-z\u0590-\u08ff]*[\u0590-\u08ff]/.test(name) ? 'rtl' : 'ltr' }, h('bdi', { text: name })), chips)
       ),
       cards
     );

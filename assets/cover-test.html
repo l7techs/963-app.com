@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="robots" content="noindex"><title>Cover test</title>
+<style>body{margin:8px;display:flex;gap:10px;flex-wrap:wrap;background:#777}iframe{border:0;background:#fff;flex:none}</style>
+<script>
+var p=new URLSearchParams(location.search);
+(p.get('s')||'').split(',').forEach(function(x){
+  if(!/^[a-z0-9-]+$/.test(x))return;
+  var f=document.createElement('iframe');f.width=+p.get('w')||390;f.height=+p.get('h')||700;
+  f.src='/s/'+x+'?cover='+encodeURIComponent(p.get('cover')||'new')+'&lang='+(p.get('lang')==='en'?'en':'ar')+(p.has('ar')?'&ar='+(+p.get('ar')):'');
+  document.body.appendChild(f);
+});
+</script>

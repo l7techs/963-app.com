@@ -113,6 +113,7 @@ html[lang="ar"] .st-id h1 { line-height: 1.35; }
 .st-chip .ic { width: 15px; height: 15px; }
 .st-stats {
   display: flex; gap: 8px; overflow-x: auto; padding: 18px 20px 2px; scrollbar-width: none; scroll-snap-type: x proximity;
+  scroll-padding-inline: 20px;
 }
 .st-stats::-webkit-scrollbar { display: none; }
 .st-stat {
@@ -427,6 +428,7 @@ button.st-stat:active { transform: scale(.97); }
   .st-cover .st-cover-mirror { display: none; }
 }
 .st.fit .st-hero { min-height: var(--st-photo-h); padding-bottom: 20px; }
+.st.fit .st-id h1 { text-shadow: none; filter: drop-shadow(0 1px 5px rgba(0, 0, 0, .55)); } /* text-shadow is cut into a box */
 .st.fit.compact .st-hero { padding: calc(var(--st-bar) + var(--st-safe-top)) 0 10px; }
 .st.compact .st-id { align-items: center; gap: 10px; }
 .st.compact .st-logo { width: 40px; height: 40px; border-width: 2px; }

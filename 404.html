@@ -54,7 +54,7 @@ else if (/^\/s\/[a-z0-9-]+\/?$/i.test(location.pathname)) {
   // A store page, https://963-app.com/s/<slug>: assets/store.js and store.css draw it.
   document.documentElement.classList.add("is-store");
   var nx = /[?&]cover=/.test(location.search); // test copy of the store page, for a check before it goes live
-  var l = document.createElement("link"); l.rel = "stylesheet"; l.href = nx ? "/assets/store-next.css?v=1" : "/assets/store.css?v=3"; document.head.appendChild(l);
+  var l = document.createElement("link"); l.rel = "stylesheet"; l.href = nx ? "/assets/store-next.css?v=2" : "/assets/store.css?v=3"; document.head.appendChild(l);
   var s = document.createElement("script"); s.src = nx ? "/assets/store-next.js?v=1" : "/assets/store.js?v=4"; s.defer = true; document.head.appendChild(s);
 }
 </script>

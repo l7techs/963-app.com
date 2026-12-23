@@ -13,7 +13,8 @@
      utm tags and phone type in Supabase (track_web_visit); nothing about the visitor is kept there.
      The Meta Pixel (963 Website, 1541249911233605, in the 963 business) sends a PageView to Meta on every visit,
      including ?stay, so Meta can count landing page views for the ads. Phones wait for it to load before leaving
-     for the store (see go() below). -->
+     for the store (see go() below). Links with utm_campaign=talking_things wait for a tap on the store button
+     instead, and that tap sends a Lead to Meta. -->
 <meta name="description" content="حمّل تطبيق 963 المجاني للسيارات والعقارات والأغراض والمعدات والخدمات في سوريا — Get the free 963 app">
 <meta property="og:title" content="حمّل 963 · Get the 963 app">
 <meta property="og:description" content="سيارات وعقارات وأغراض ومعدات وخدمات في سوريا — Cars, real estate, goods, equipment and services in Syria">
@@ -60,6 +61,19 @@ src="https://www.facebook.com/tr?id=1541249911233605&ev=PageView&noscript=1"
   window.__get = { play: play, appStore: APP_STORE, os: isAndroid ? 'android' : isIOS ? 'ios' : 'other' };
   document.documentElement.className = 'os-' + window.__get.os;
   if (q.has('stay')) return;
+  // Links from the "Your things are talking" ads (utm_campaign=talking_things) do not leave by themselves: the
+  // person reads one line about the section and taps the store button, and only that tap sends a Lead to Meta. The ads
+  // are paid to find people who tap, not people who only open the page. Every other link still goes straight to the store.
+  var TALK = {
+    market: 'بيع غرضك بإعلان مجاني',
+    homes: 'اعرض عقارك بإعلان مجاني',
+    cars: 'بيع سيارتك بإعلان مجاني',
+    services: 'اعرض خدمتك بإعلان مجاني',
+    jobs: 'وظيفة أو طلب عمل، النشر مجاني'
+  };
+  var stop = q.get('utm_campaign') === 'talking_things' && window.__get.os !== 'other';
+  window.__get.stop = stop;
+  window.__get.line = stop && Object.prototype.hasOwnProperty.call(TALK, q.get('ad')) ? TALK[q.get('ad')] : null;
   // Count the visit: one more in today's total for this link's tags and phone type (track_web_visit in the app
   // repo, migration 20261219000001). No identifier is sent or kept. Phones leave for the store when both the count
   // has gone through and the Meta Pixel has loaded and sent its PageView (a short pause after fbevents.js loads), or
@@ -67,7 +81,7 @@ src="https://www.facebook.com/tr?id=1541249911233605&ev=PageView&noscript=1"
   // when the page leaves, and Meta only counts a landing page view if the pixel fired.
   var gone = false, waiting = 2;
   function go() {
-    if (gone) return;
+    if (gone || stop) return;
     gone = true;
     if (isAndroid) location.replace(play);
     else if (isIOS) location.replace(APP_STORE);
@@ -151,7 +165,25 @@ src="https://www.facebook.com/tr?id=1541249911233605&ev=PageView&noscript=1"
     s.appendChild(a); s.appendChild(e);
   }
   document.getElementById('android').href = g.play;
-  if (g.os === 'android') say('جارٍ فتح المتجر…', 'Opening Google Play…');
+  if (g.stop) {
+    // One button only: the store of this phone. The tap sends Lead, then the link opens the store as usual.
+    if (g.line) document.querySelector('.solo h1').textContent = g.line;
+    document.querySelector('.solo p').textContent = 'نزّل 963، صوّر، حط السعر، وانشر. النشر مجاني.';
+    document.querySelector('.solo p.en').hidden = true;
+    say('اضغط الزر لتنزيل التطبيق', 'Tap the button to get the app');
+    document.getElementById(g.os === 'ios' ? 'android' : 'ios').style.display = 'none';
+    var sent = false;
+    document.getElementById(g.os === 'ios' ? 'ios' : 'android').addEventListener('click', function (e) {
+      if (sent || !window.fbq) return;
+      sent = true;
+      fbq('track', 'Lead', { content_name: new URLSearchParams(location.search).get('ad') || '' });
+      // In-app browsers drop a request that is still on its way when the page leaves, so give the Lead a moment.
+      var href = this.href;
+      e.preventDefault();
+      setTimeout(function () { location.href = href; }, 300);
+    });
+  }
+  else if (g.os === 'android') say('جارٍ فتح المتجر…', 'Opening Google Play…');
   else if (g.os === 'ios') say('جارٍ فتح المتجر…', 'Opening the App Store…');
   else { say('اختر متجر هاتفك', 'Choose your phone’s store'); document.getElementById('qrnote').hidden = false; }
   // Put the store for this phone first.

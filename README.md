@@ -16,6 +16,8 @@ Website for **963**, the Syrian marketplace app for cars, real estate, goods, eq
 `/get` sends Android phones to Google Play and iPhones / iPads to the App Store, and shows both buttons and a QR code
 everywhere else. `utm_*` parameters are passed to Google Play as the install referrer (for example
 `https://963-app.com/get?utm_source=meta&utm_campaign=syria_launch`); `?stay` shows the page without redirecting.
+Links with `utm_campaign=talking_things` (the December 2026 Meta ads) wait on the page for a tap on the store button, and
+that tap sends a `Lead` event to the Meta Pixel.
 
 ## Editing
 

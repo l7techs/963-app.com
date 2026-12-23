@@ -45,6 +45,12 @@ counted with `track_store_event` (`view`, plus `qr_scan` for `?src=qr`; `call`, 
 On Android the page tries the app once with an `intent://` link and comes back to the web page (`?web=1`) if it isn't
 installed, never to Google Play; an "Open in the app" button stays in the footer. `?lang=en` opens it in English.
 
+The header takes the cover photo's shape, as in the app (`_coverSize` in `store_view.dart`): the width ÷ height comes
+from the file name (`cover_r1780_…`), or from the photo itself when the name has none. The photo is up to 60% of the
+screen tall and the page starts where it ends; when the logo, name and cards don't fit on it (16:9 on a phone) they turn
+compact. On screens 900 px and wider, or sideways, the whole photo stands in the middle with a blurred copy at the sides.
+A store with no cover keeps the green header with a fixed height.
+
 Testing against the app's local backend: open `http://localhost:8963/s/<slug>?api=local` (honoured only on
 `localhost` / `127.0.0.1`) after setting `localStorage.store_api_url` (default `http://127.0.0.1:55421`) and
 `localStorage.store_api_key` (the local anon key) in that tab. Don't put the local key in a file.
@@ -63,7 +69,7 @@ call / WhatsApp (only while `approved`, as in the app). The section detail label
 (`?web=1`); links followed from this site stay on the web. A listing that isn't live shows "This listing is no longer
 available" with the store buttons. `/listing/` with no id still shows the get-the-app screen (`assets/open-app.js`).
 `?lang=en` opens it in English; `?api=local` works as for store pages. GitHub Pages lets browsers cache files for
-10 minutes, so after changing `listing.js`, `listing.css` or `store.css`, raise the `?v=` number on their links in
+10 minutes, so after changing `store.js`, `store.css`, `listing.js` or `listing.css`, raise the `?v=` number on their links in
 `404.html` and `listing/index.html`.
 
 ## At launch

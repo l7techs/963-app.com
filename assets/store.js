@@ -181,6 +181,14 @@
     return n;
   }
 
+  // Width ÷ height of the cover, from its file name (cover_r1250_… = 1.25), as in the app
+  // (lib/features/stores/models/store.dart). Null when the name has none.
+  function coverAspect(url) {
+    var m = /\/cover_r(\d{2,5})_[^/]*$/.exec(url || '');
+    return m ? validAspect(m[1] / 1000) : null;
+  }
+  function validAspect(r) { return r >= 0.2 && r <= 5 ? r : null; }
+
   function pick(ar, en) {
     ar = (ar || '').trim(); en = (en || '').trim();
     return lang === 'ar' ? (ar || en) : (en || ar);
@@ -570,7 +578,8 @@
     var verified = !!rating && rating.is_verified === true; // a store no longer needs a verified owner
 
     // Cover (fixed behind the page, drifts slower than the page).
-    el.cover = h('div', { class: 'st-cover', 'aria-hidden': 'true' }, img(a.cover_url, ''), h('div', { class: 'st-cover-shade' }));
+    el.photo = img(a.cover_url, '', 'st-cover-photo');
+    el.cover = h('div', { class: 'st-cover', 'aria-hidden': 'true' }, el.photo, h('div', { class: 'st-cover-shade' }));
 
     // Top bar
     el.barTitle = h('div', { class: 'st-bar-title' }, img(a.logo_url, '', 'st-bar-logo'), h('bdi', { text: name }));
@@ -597,10 +606,10 @@
       glassCard('box', t.listings, number(live)),
       about ? glassCard('info', t.about, t.readMore, showAbout) : null
     );
-    var hero = h('section', { class: 'st-hero' },
+    var hero = el.hero = h('section', { class: 'st-hero' },
       h('div', { class: 'st-id' },
         h('div', { class: 'st-logo' }, a.logo_url ? img(a.logo_url, name) : icon('store')),
-        h('div', { class: 'st-id-text' }, h('h1', null, h('bdi', { text: name })), chips)
+        h('div', { class: 'st-id-text' }, h('h1', { dir: /^[^A-Za-z\u0590-\u08ff]*[\u0590-\u08ff]/.test(name) ? 'rtl' : 'ltr' }, h('bdi', { text: name })), chips)
       ),
       cards
     );
@@ -659,9 +668,47 @@
     if (contact) root.classList.add('has-contact');
 
     add(root, [el.cover, el.bar, hero, sheet, contact]);
+    sizeCover(a.cover_url);
     renderList();
     onScroll();
   }
+
+  // The header takes the cover photo's shape and the sheet starts where the photo ends, as in the app
+  // (_coverSize in store_view.dart; the sizes are under "Cover in its own shape" in store.css). A photo with no
+  // ratio in its file name is measured once it loads. No photo, or one that fails: the fixed-height green cover.
+  function sizeCover(url) {
+    var photo = el.photo;
+    if (!photo.getAttribute('src')) return;
+    var ratio = coverAspect(url);
+    if (ratio) fitCover(photo, ratio);
+    else photo.addEventListener('load', function () { fitCover(photo, validAspect(photo.naturalWidth / photo.naturalHeight)); });
+    photo.addEventListener('error', function () {
+      if (photo !== el.photo) return;
+      el.root.classList.remove('fit', 'compact');
+      var blur = el.cover.querySelector('.st-cover-blur');
+      if (blur) blur.remove();
+      onScroll();
+    });
+  }
+
+  function fitCover(photo, ratio) {
+    if (!ratio || photo !== el.photo || el.root.classList.contains('fit')) return;
+    // Blurred copies: a mirror under the photo (behind the sheet's round corners), and the sides on wide screens.
+    el.cover.insertBefore(h('div', { class: 'st-cover-blur' }, img(photo.src, '', 'st-cover-side'), img(photo.src, '', 'st-cover-mirror')), photo);
+    el.root.style.setProperty('--st-ar', ratio);
+    el.root.classList.add('fit');
+    fitHero();
+    onScroll();
+  }
+
+  // The smaller logo, name and cards when the full ones don't fit on the photo (16:9 on a phone).
+  function fitHero() {
+    if (!el.hero || !el.root.classList.contains('fit')) return;
+    el.root.classList.remove('compact');
+    if (el.hero.offsetHeight > el.photo.offsetHeight + 1) el.root.classList.add('compact');
+  }
+  window.addEventListener('resize', function () { fitHero(); onScroll(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
 
   function renderList() {
     var searching = state.query.trim() !== '' || state.sort !== 'recommended';
@@ -785,7 +832,7 @@
     if (!el.bar) return;
     var y = window.scrollY;
     if (el.cover) el.cover.style.transform = 'translate3d(0,' + (-Math.max(0, y) * 0.55).toFixed(1) + 'px,0)';
-    var heroBottom = el.cover ? el.cover.offsetHeight * 0.62 : 200;
+    var heroBottom = !el.cover ? 200 : el.root.classList.contains('fit') ? el.photo.offsetHeight - 88 : el.cover.offsetHeight * 0.62;
     el.root.classList.toggle('solid', y > heroBottom);
     if (!state.groups.length || !el.chips) return;
     var line = el.bar.offsetHeight + (el.tabs.hidden ? 0 : el.tabs.offsetHeight) + 12;

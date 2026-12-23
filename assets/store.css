@@ -113,6 +113,7 @@ html[lang="ar"] .st-id h1 { line-height: 1.35; }
 .st-chip .ic { width: 15px; height: 15px; }
 .st-stats {
   display: flex; gap: 8px; overflow-x: auto; padding: 18px 20px 2px; scrollbar-width: none; scroll-snap-type: x proximity;
+  scroll-padding-inline: 20px;
 }
 .st-stats::-webkit-scrollbar { display: none; }
 .st-stat {
@@ -400,6 +401,50 @@ button.st-stat:active { transform: scale(.97); }
   .st-sheet { margin-bottom: 40px; border-radius: 28px; }
   .st-bar { padding-inline: max(14px, calc((100vw - var(--st-col)) / 2)); }
 }
+
+/* ── Cover in its own shape (.fit, set by store.js once the photo's width ÷ height, --st-ar, is known) ──
+   As in the app (_coverSize and _Hero in store_view.dart): the photo is as wide as the screen and as tall as its
+   shape makes it, up to 60% of the screen, and the sheet starts where it ends. On wide or sideways screens the
+   whole photo stands in the middle, no wider than the sheet, with a blurred copy of it at the sides. */
+.st.fit {
+  --st-w: 100vw;
+  --st-cap: 60vh;
+  --st-min-h: calc(160px + var(--st-safe-top)); /* top bar + compact logo row and cards */
+  --st-photo-h: clamp(var(--st-min-h), calc(var(--st-w) / var(--st-ar)), max(var(--st-min-h), var(--st-cap)));
+}
+@supports (height: 1svh) { .st.fit { --st-cap: 60svh; } } /* doesn't jump when the browser's bars hide */
+.st.fit .st-cover { height: calc(var(--st-photo-h) + 60px); }
+.st.fit .st-cover-photo { position: absolute; top: 0; left: 0; right: 0; margin: 0 auto; width: 100%; height: var(--st-photo-h); }
+.st-cover-blur { position: absolute; inset: 0; }
+.st-cover .st-cover-mirror {
+  position: absolute; left: 0; top: calc(var(--st-photo-h) - 36px); height: var(--st-photo-h);
+  transform: scale(1.12, -1); filter: blur(18px);
+}
+.st-cover .st-cover-side { display: none; position: absolute; inset: 0; transform: scale(1.15); filter: blur(28px); }
+@media (min-width: 900px), (orientation: landscape) {
+  .st.fit { --st-w: min(100vw, var(--st-col)); }
+  .st.fit .st-cover-photo { width: min(100%, calc(var(--st-photo-h) * var(--st-ar))); }
+  .st-cover .st-cover-side { display: block; }
+  .st-cover .st-cover-mirror { display: none; }
+}
+.st.fit .st-hero { min-height: var(--st-photo-h); padding-bottom: 20px; }
+/* The name has its own direction (dir, set in store.js) so a long one is cut at its end; it still starts at the logo. */
+html[dir="ltr"] .st-id h1 { text-align: left; }
+html[dir="rtl"] .st-id h1 { text-align: right; }
+.st.fit .st-id h1 { text-shadow: none; filter: drop-shadow(0 1px 5px rgba(0, 0, 0, .55)); } /* text-shadow is cut into a box */
+.st.fit.compact .st-hero { padding: calc(var(--st-bar) + var(--st-safe-top)) 0 10px; }
+.st.compact .st-id { align-items: center; gap: 10px; }
+.st.compact .st-logo { width: 40px; height: 40px; border-width: 2px; }
+.st.compact .st-logo .ic { width: 20px; height: 20px; }
+.st.compact .st-id-text { display: flex; align-items: center; gap: 6px; }
+.st.compact .st-id h1 { display: block; margin: 0; min-width: 0; font-size: 16px; white-space: nowrap; text-overflow: ellipsis; }
+.st.compact .st-chips { flex: none; flex-wrap: nowrap; gap: 4px; }
+.st.compact .st-chip { gap: 4px; padding: 1px 8px 1px 6px; font-size: 11px; }
+.st.compact .st-chip .ic { width: 13px; height: 13px; }
+.st.compact .st-stats { padding: 8px 20px 0; }
+.st.compact .st-stat { height: 46px; min-width: 0; justify-content: center; gap: 1px; padding: 0 12px 0 10px; line-height: 1.4; }
+.st.compact .st-stat-title { font-size: 10px; }
+.st.compact .st-stat-value { font-size: 13px; }
 
 @media (prefers-reduced-motion: reduce) {
   .st-cover { transform: none !important; }

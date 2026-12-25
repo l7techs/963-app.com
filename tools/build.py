@@ -27,7 +27,7 @@ PRIVACY_UPDATED_AR = '16 كانون الأول 2026'
 PLAY = 'https://play.google.com/store/apps/details?id=com.l7techs.app963'
 APP_STORE = 'https://apps.apple.com/app/id6833439652'
 # While LAUNCHED is False the store badges also say "Coming soon". The app is live on both stores. Ads and printed material use /get (get/index.html), which
-# sends each phone to its own store.
+# shows the Google Play, App Store and APK buttons.
 LAUNCHED = True
 
 # ───────────────────────── Icons (24×24, stroke) ─────────────────────────

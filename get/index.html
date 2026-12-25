@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>حمّل 963 · Get the 963 app</title>
 <meta name="robots" content="noindex">
-<!-- https://963-app.com/get — the link used in ads and on the website. Android goes to Google Play, iPhone and iPad go
-     to the App Store, everything else sees both buttons and a QR code of this page. Hand-written; the store links are
-     the same as PLAY / APP_STORE in tools/build.py. Add ?stay to see the page on a phone without being redirected.
+<!-- https://963-app.com/get — the link used in ads and on the website. Everyone sees the same three buttons (Google Play,
+     App Store, APK) and picks one: no redirect and no guessing the phone (owner's decision, 2026-12-26). Hand-written;
+     the store links are the same as PLAY / APP_STORE in tools/build.py. The APK is the one Google Play signs, uploaded
+     with each release (docs/DIRECT_APK_PLAN.md in the app repo).
      utm_* parameters (for example ?utm_source=meta&utm_campaign=syria_launch) are passed to Google Play as the install
-     referrer, so Play Console shows installs per campaign. Each visit (except ?stay) adds one to a daily total per
-     utm tags and phone type in Supabase (track_web_visit); nothing about the visitor is kept there.
+     referrer, so Play Console shows installs per campaign. Each visit adds one to a daily total per utm tags and phone
+     type in Supabase (track_web_visit); nothing about the visitor is kept there. ?stay opens the page without counting.
      The Meta Pixel (963 Website, 1541249911233605, in the 963 business) sends a PageView to Meta on every visit,
-     including ?stay, so Meta can count landing page views for the ads. Phones wait for it to load before leaving
-     for the store (see go() below). Links with utm_campaign=talking_things wait for a tap on the store button
-     instead, and that tap sends a Lead to Meta. -->
+     including ?stay, so Meta can count landing page views for the ads. On links with utm_campaign=talking_things a tap
+     on any of the three buttons also sends a Lead to Meta. -->
 <meta name="description" content="حمّل تطبيق 963 المجاني للسيارات والعقارات والأغراض والمعدات والخدمات في سوريا — Get the free 963 app">
 <meta property="og:title" content="حمّل 963 · Get the 963 app">
 <meta property="og:description" content="سيارات وعقارات وأغراض ومعدات وخدمات في سوريا — Cars, real estate, goods, equipment and services in Syria">
@@ -45,9 +45,7 @@ src="https://www.facebook.com/tr?id=1541249911233605&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 <script>
 (function () {
-  // Runs before anything else loads, so phones leave for the store at once.
   var PLAY = 'https://play.google.com/store/apps/details?id=com.l7techs.app963';
-  var APP_STORE = 'https://apps.apple.com/app/id6833439652';
   var q = new URLSearchParams(location.search);
   var ref = [];
   ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
@@ -56,14 +54,11 @@ src="https://www.facebook.com/tr?id=1541249911233605&ev=PageView&noscript=1"
   if (!q.get('utm_source')) ref.unshift('utm_source=' + encodeURIComponent(document.referrer ? 'web' : 'direct'), 'utm_medium=get');
   var play = PLAY + '&referrer=' + encodeURIComponent(ref.join('&'));
   var ua = navigator.userAgent || '';
-  var isAndroid = /Android/i.test(ua);
-  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  window.__get = { play: play, appStore: APP_STORE, os: isAndroid ? 'android' : isIOS ? 'ios' : 'other' };
-  document.documentElement.className = 'os-' + window.__get.os;
-  if (q.has('stay')) return;
-  // Links from the "Your things are talking" ads (utm_campaign=talking_things) do not leave by themselves: the
-  // person reads one line about the section and taps the store button, and only that tap sends a Lead to Meta. The ads
-  // are paid to find people who tap, not people who only open the page. Every other link still goes straight to the store.
+  // The phone type is only for the visit count below; the page is the same for everyone.
+  var os = /Android/i.test(ua) ? 'android'
+    : /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'ios' : 'other';
+  // Links from the "Your things are talking" ads (utm_campaign=talking_things) show one line about the section, and a tap
+  // on a button sends a Lead to Meta: the ads are paid to find people who tap, not people who only open the page.
   var TALK = {
     market: 'بيع غرضك بإعلان مجاني',
     homes: 'اعرض عقارك بإعلان مجاني',
@@ -71,28 +66,15 @@ src="https://www.facebook.com/tr?id=1541249911233605&ev=PageView&noscript=1"
     services: 'اعرض خدمتك بإعلان مجاني',
     jobs: 'وظيفة أو طلب عمل، النشر مجاني'
   };
-  var stop = q.get('utm_campaign') === 'talking_things' && window.__get.os !== 'other';
-  window.__get.stop = stop;
-  window.__get.line = stop && Object.prototype.hasOwnProperty.call(TALK, q.get('ad')) ? TALK[q.get('ad')] : null;
+  var talk = q.get('utm_campaign') === 'talking_things';
+  window.__get = {
+    play: play,
+    talk: talk,
+    line: talk && Object.prototype.hasOwnProperty.call(TALK, q.get('ad')) ? TALK[q.get('ad')] : null
+  };
+  if (q.has('stay')) return;
   // Count the visit: one more in today's total for this link's tags and phone type (track_web_visit in the app
-  // repo, migration 20261219000001). No identifier is sent or kept. Phones leave for the store when both the count
-  // has gone through and the Meta Pixel has loaded and sent its PageView (a short pause after fbevents.js loads), or
-  // after 1.5 s at the latest: in-app browsers (Facebook, Instagram) often drop a request that is still on its way
-  // when the page leaves, and Meta only counts a landing page view if the pixel fired.
-  var gone = false, waiting = 2;
-  function go() {
-    if (gone || stop) return;
-    gone = true;
-    if (isAndroid) location.replace(play);
-    else if (isIOS) location.replace(APP_STORE);
-  }
-  function done() { if (--waiting <= 0) go(); }
-  setTimeout(go, 1500);
-  var fbs = document.querySelector('script[src*="fbevents.js"]');
-  if (fbs) {
-    fbs.addEventListener('load', function () { setTimeout(done, 250); });
-    fbs.addEventListener('error', done);
-  } else done();
+  // repo, migration 20261219000001). No identifier is sent or kept.
   try {
     var KEY = 'sb_publishable_jrvguGprMOfc_y-PUZTp3g_q28TwIH6';
     fetch('https://dphxtxoqbdkdffvwylhi.supabase.co/rest/v1/rpc/track_web_visit', {
@@ -104,10 +86,10 @@ src="https://www.facebook.com/tr?id=1541249911233605&ev=PageView&noscript=1"
         p_source: q.get('utm_source') || (document.referrer ? 'web' : 'direct'),
         p_campaign: q.get('utm_campaign'),
         p_content: q.get('utm_content'),
-        p_os: window.__get.os
+        p_os: os
       })
-    }).then(done, done);
-  } catch (e) { done(); }
+    }).catch(function () {});
+  } catch (e) {}
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -130,7 +112,13 @@ src="https://www.facebook.com/tr?id=1541249911233605&ev=PageView&noscript=1"
   .solo .btn small { font-weight: 500; opacity: .75; direction: ltr; }
   .solo .qr { display: none; margin: 22px auto 6px; width: 176px; padding: 12px; border-radius: 18px; background: #fff; }
   .solo .qr img { display: block; width: 100%; height: auto; }
-  .os-other .solo .qr { display: block; }
+  .solo .qr-note { display: none; }
+  /* Computers (a mouse): the code to scan with a phone. */
+  @media (hover: hover) and (pointer: fine) { .solo .qr, .solo .qr-note { display: block; } }
+  .solo details { margin: 4px 0 0; color: #c4cfc9; font-size: 14.5px; text-align: start; }
+  .solo summary { padding: 8px 0; text-align: center; cursor: pointer; }
+  .solo ol { margin: 6px 0 12px; padding-inline-start: 22px; }
+  .solo ol.en { padding-left: 22px; text-align: left; }
   .solo .more { display: inline-block; margin-top: 14px; color: #9fb0aa; font-size: 14px; }
 </style>
 </head>
@@ -141,39 +129,47 @@ src="https://www.facebook.com/tr?id=1541249911233605&ev=PageView&noscript=1"
   <h1>حمّل تطبيق <bdi dir="ltr">963</bdi></h1>
   <p>سيارات وعقارات وأغراض ومعدات وخدمات في سوريا</p>
   <p class="en">Cars, real estate, goods, equipment and services in Syria</p>
-  <span class="status" id="status" role="status"></span>
+  <span class="status">اختر طريقة التنزيل<br><span class="en" dir="ltr">Choose how to get the app</span></span>
 
-  <a class="btn btn-gold" id="android" href="https://play.google.com/store/apps/details?id=com.l7techs.app963">
+  <a class="btn btn-dark" id="android" href="https://play.google.com/store/apps/details?id=com.l7techs.app963">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3 13.4 12 3.6 21.7a1 1 0 0 1-.6-.9V3.2c0-.4.2-.7.6-.9z"/><path fill="#FBBC04" d="m16.8 8.6 3.6 2.1c.9.5.9 1.8 0 2.4l-3.6 2.1-3.4-3.2z"/><path fill="#4285F4" d="M3.6 21.7 13.4 12l3.4 3.2L5.2 22c-.6.3-1.2.2-1.6-.3z"/><path fill="#EA4335" d="M3.6 2.3c.4-.5 1-.6 1.6-.3l11.6 6.6-3.4 3.4z"/></svg>
     Google Play <small>Android</small></a>
   <a class="btn btn-dark" id="ios" href="https://apps.apple.com/app/id6833439652">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>
     App Store <small>iPhone · iPad</small></a>
+  <a class="btn btn-dark" id="apk" href="https://dl.963-app.com/963.apk">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>
+    تحميل <bdi dir="ltr">APK</bdi> <small>Android · 77 MB</small></a>
+  <details>
+    <summary>كيف أثبّت ملف <bdi dir="ltr">APK</bdi>؟<br><span class="en" dir="ltr">How to install the APK</span></summary>
+    <ol>
+      <li>اضغط «تحميل APK» وانتظر اكتمال التنزيل. إذا لم يبدأ، افتح هذه الصفحة في متصفح Chrome.</li>
+      <li>افتح الملف <bdi dir="ltr">963.apk</bdi> من الإشعارات أو من مجلد التنزيلات.</li>
+      <li>إذا طلب الهاتف الإذن، اسمح بالتثبيت من هذا المصدر، ثم اضغط «تثبيت».</li>
+    </ol>
+    <ol class="en" dir="ltr" lang="en">
+      <li>Tap the APK button and wait for the download. If it doesn’t start, open this page in Chrome.</li>
+      <li>Open 963.apk from your notifications or the Downloads folder.</li>
+      <li>If your phone asks, allow installs from this source, then tap Install.</li>
+    </ol>
+  </details>
 
   <div class="qr"><img src="/assets/get-qr.svg" alt="QR code: 963-app.com/get" width="176" height="176"></div>
-  <p class="qr-note" id="qrnote" hidden>امسح الرمز بكاميرا هاتفك<br><span class="en" dir="ltr">Scan with your phone’s camera</span></p>
+  <p class="qr-note">امسح الرمز بكاميرا هاتفك<br><span class="en" dir="ltr">Scan with your phone’s camera</span></p>
 
   <a class="more" href="/ar/">عن التطبيق</a> · <a class="more" href="/">About 963</a>
 </main>
 <script>
 (function () {
-  var g = window.__get, s = document.getElementById('status');
-  function say(ar, en) {
-    s.innerHTML = '';
-    var a = document.createElement('span'), e = document.createElement('span');
-    a.textContent = ar; e.textContent = en; e.className = 'en'; e.dir = 'ltr'; a.style.display = e.style.display = 'block';
-    s.appendChild(a); s.appendChild(e);
-  }
+  var g = window.__get;
   document.getElementById('android').href = g.play;
-  if (g.stop) {
-    // One button only: the store of this phone. The tap sends Lead, then the link opens the store as usual.
-    if (g.line) document.querySelector('.solo h1').textContent = g.line;
-    document.querySelector('.solo p').textContent = 'نزّل 963، صوّر، حط السعر، وانشر. النشر مجاني.';
-    document.querySelector('.solo p.en').hidden = true;
-    say('اضغط الزر لتنزيل التطبيق', 'Tap the button to get the app');
-    document.getElementById(g.os === 'ios' ? 'android' : 'ios').style.display = 'none';
-    var sent = false;
-    document.getElementById(g.os === 'ios' ? 'ios' : 'android').addEventListener('click', function (e) {
+  if (!g.talk) return;
+  if (g.line) document.querySelector('.solo h1').textContent = g.line;
+  document.querySelector('.solo p').textContent = 'نزّل 963، صوّر، حط السعر، وانشر. النشر مجاني.';
+  document.querySelector('.solo p.en').hidden = true;
+  var sent = false;
+  document.querySelectorAll('.solo .btn').forEach(function (b) {
+    b.addEventListener('click', function (e) {
       if (sent || !window.fbq) return;
       sent = true;
       fbq('track', 'Lead', { content_name: new URLSearchParams(location.search).get('ad') || '' });
@@ -182,15 +178,7 @@ src="https://www.facebook.com/tr?id=1541249911233605&ev=PageView&noscript=1"
       e.preventDefault();
       setTimeout(function () { location.href = href; }, 300);
     });
-  }
-  else if (g.os === 'android') say('جارٍ فتح المتجر…', 'Opening Google Play…');
-  else if (g.os === 'ios') say('جارٍ فتح المتجر…', 'Opening the App Store…');
-  else { say('اختر متجر هاتفك', 'Choose your phone’s store'); document.getElementById('qrnote').hidden = false; }
-  // Put the store for this phone first.
-  if (g.os === 'ios') {
-    var a = document.getElementById('android'), i = document.getElementById('ios');
-    a.className = 'btn btn-dark'; i.className = 'btn btn-gold'; a.parentNode.insertBefore(i, a);
-  }
+  });
 })();
 </script>
 </body>

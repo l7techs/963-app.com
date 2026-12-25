@@ -13,11 +13,11 @@ Website for **963**, the Syrian marketplace app for cars, real estate, goods, eq
 | Store page | `/s/<slug>` (served by `404.html`, drawn by `assets/store.js` / `store.css`) | same page, Arabic first with an English switch |
 | Get the app (ads, QR codes) | `/get` | |
 
-`/get` sends Android phones to Google Play and iPhones / iPads to the App Store, and shows both buttons and a QR code
-everywhere else. `utm_*` parameters are passed to Google Play as the install referrer (for example
-`https://963-app.com/get?utm_source=meta&utm_campaign=syria_launch`); `?stay` shows the page without redirecting.
-Links with `utm_campaign=talking_things` (the December 2026 Meta ads) wait on the page for a tap on the store button, and
-that tap sends a `Lead` event to the Meta Pixel.
+`/get` shows everyone the same three buttons, Google Play, App Store and the direct APK
+(`https://dl.963-app.com/963.apk`, on Cloudflare R2), and never redirects. Computers also get a QR code. `utm_*` parameters are passed to Google Play as the install referrer (for example
+`https://963-app.com/get?utm_source=meta&utm_campaign=syria_launch`); `?stay` opens the page without counting the visit.
+Links with `utm_campaign=talking_things` (the December 2026 Meta ads) show a line about the ad's section, and the first tap
+on a button sends a `Lead` event to the Meta Pixel.
 
 ## Editing
 
